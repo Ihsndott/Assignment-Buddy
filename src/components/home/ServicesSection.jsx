@@ -1,5 +1,6 @@
 "use client";
 
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import { useEffect, useId, useRef, useState } from "react";
 import { FilePenLine, Code2, Presentation, BookOpen, ArrowRight, ArrowLeft } from "lucide-react";
 
@@ -30,13 +31,13 @@ const services = [
   },
 ];
 
-function ServiceCard({ service, flipped, onToggle }) {
+function ServiceCard({ service, index, flipped, onToggle }) {
   const descriptionId = useId();
   const Icon = service.icon;
   const faceClasses = "col-start-1 row-start-1 flex min-w-0 flex-col rounded-2xl p-3 sm:p-6 [overflow-wrap:anywhere] [backface-visibility:hidden] [-webkit-backface-visibility:hidden]";
 
   return (
-    <article data-service-card className="min-w-0 [perspective:1000px]">
+    <ScrollReveal as="article" direction="up" spring delay={index * 0.09} data-service-card className="min-w-0 [perspective:1000px]">
       <h3 className="sr-only">{service.title}</h3>
       <button
         type="button"
@@ -82,7 +83,7 @@ function ServiceCard({ service, flipped, onToggle }) {
           </span>
         </span>
       </button>
-    </article>
+    </ScrollReveal>
   );
 }
 
@@ -175,13 +176,13 @@ export default function ServicesSection() {
   return (
     <section aria-labelledby="services-heading" className="bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-9 text-center">
+        <ScrollReveal direction="left" className="mb-9 text-center">
           <h2 id="services-heading" className="font-poppins text-2xl font-bold text-[#071F50] sm:text-3xl">Our Services</h2>
           <div aria-hidden="true" className="mx-auto mt-3 h-1 w-12 rounded-full bg-[#168B16]" />
           <p className="mt-4 text-base text-slate-600">Academic support tailored to your university needs.</p>
-        </div>
+        </ScrollReveal>
         <div ref={gridRef} className="grid auto-rows-fr grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {services.map((service, index) => <ServiceCard key={service.title} service={service} flipped={flippedIndex === index} onToggle={() => controllerRef.current?.toggle(index)} />)}
+          {services.map((service, index) => <ServiceCard key={service.title} service={service} index={index} flipped={flippedIndex === index} onToggle={() => controllerRef.current?.toggle(index)} />)}
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowDown, Check } from "lucide-react";
@@ -21,18 +22,18 @@ export default function HeroSection() {
             </div>
 
             {/* Main Heading */}
-            <h1 className="font-poppins font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.15] tracking-tight mb-5">
+            <ScrollReveal as="h1" direction="left" spring className="font-poppins font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.15] tracking-tight mb-5">
               <span className="block text-[#071F50]">Get Expert</span>
               <span className="block text-[#168B16] mt-1">Assignment Support</span>
-            </h1>
+            </ScrollReveal>
 
             {/* Description */}
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-[480px] mb-8 font-inter">
+            <ScrollReveal as="p" direction="right" delay={0.12} className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-[480px] mb-8 font-inter">
               Get reliable academic guidance for your university assignments, ICT projects, and presentations. We&apos;re here to help you understand requirements, improve your work, and stay on track.
-            </p>
+            </ScrollReveal>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-8 sm:mb-10 w-full sm:w-auto">
+            <ScrollReveal direction="up" delay={0.24} spring className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-8 sm:mb-10 w-full sm:w-auto">
               {/* Primary Button */}
               <Link
                 href="/submit-request"
@@ -50,7 +51,7 @@ export default function HeroSection() {
                 <span>How It Works</span>
                 <ArrowDown className="w-[19px] h-[19px] shrink-0 transition-transform group-hover:translate-y-0.5" />
               </Link>
-            </div>
+            </ScrollReveal>
 
             {/* Audience Indicators */}
             <div className="flex flex-wrap items-center gap-y-2 gap-x-3 sm:gap-x-4 text-xs sm:text-sm font-medium text-slate-700 pt-2 border-t border-slate-100/80 w-full">

@@ -824,3 +824,40 @@ Audit only: no source/design/configuration/dependency changes were made. This Ta
 - Temporary browser scripts, JSON results and screenshots are outside the repository at %TEMP%/assignment-buddy-browser-audit-20261107. Existing development server and personal browser profiles were not stopped; only the isolated audit server/browser were closed.
 - Remaining manual checks: actual Cloudflare iframe/challenge with production hostname, deployed HTTPS behavior, Safari/Firefox and physical touch devices, real screen-reader announcements, native OS file/date picker visuals, and live SMTP/delivery reliability. WhatsApp destination URLs were verified; opening WhatsApp and sending messages was not tested. These checks were not claimed as passed.
 - Preserved all backend/email logic, Turnstile/Upstash configuration, attachment processing/limits, SEO, service animation behavior and website content/layout. No real requests/emails, push, Git initialization, or deployment performed.
+
+## Modern Homepage Scroll Entrance Animations (2026-11-07)
+
+### Completed
+- Added Framer Motion 14.10.1, previously absent, with its two runtime dependencies. Added a reusable ScrollReveal client component that retains each existing semantic HTML element and accepts server-rendered children; homepage metadata and Organization JSON-LD remain server-side and unchanged.
+- Hero: heading enters from the left, description from the right, and buttons rise/fade with staggered delays. Preserved the current student image, its container, all text, colors and existing layout.
+- Services: heading enters from the left; outer card articles rise with gentle duration-based springs and index-based stagger. Inner 400ms CSS Y-axis flip, automatic sequence/timers, pause behavior, manual and keyboard controls are unchanged and run independently of the entrance transforms.
+- Why Choose Us: subtle alternating left/right benefit entrances with staggered timing. How It Works: heading enters from the right and steps rise sequentially with gentle springs. Final CTA: small heading zoom plus supporting text/button fades. Footer: subtle fade enabled only on the homepage; the request route's footer remains static.
+- All entrances use whileInView with viewport once:true, small 20–24px offsets (or scale 0.96) and short 0.6–0.7s transitions. Added homepage-only overflow-x-clip containment without altering body/request-page overflow behavior.
+- SSR and initial hydration remain visible; entrance states are armed only after mounting, so content remains readable with JavaScript disabled and when IntersectionObserver is unavailable. Keyboard focus reveals content immediately. A cleaned-up useSyncExternalStore media-query subscription handles both initial and live reduced-motion changes, snaps to static visible content, and does not re-hide revealed content when the preference changes back. No per-frame React state or custom scroll-event loop added.
+
+### Files Created / Modified
+- Created src/components/ui/ScrollReveal.jsx
+- Created src/lib/scrollReveal.test.mjs
+- Modified src/components/home/HeroSection.jsx
+- Modified src/components/home/ServicesSection.jsx
+- Modified src/components/home/WhyChooseUs.jsx
+- Modified src/components/home/HowItWorks.jsx
+- Modified src/components/home/CTASection.jsx
+- Modified src/components/layout/Footer.jsx (homepage-only fade)
+- Modified src/app/page.jsx (homepage horizontal-animation containment)
+- Modified package.json and package-lock.json (Framer Motion dependency)
+- Appended Task.md; previous history preserved.
+
+### Verification
+- npm.cmd test: 57 passed, 0 failed. New tests use real React server rendering to verify semantic, visible SSR content and an exactly static disabled reveal for the shared request-page footer. Existing form, security, attachment, SMTP outcome and success-screen tests continue passing with external services mocked.
+- npm.cmd run build: passed, generating all existing homepage/request/API/SEO routes.
+- Actual headless Chrome against a local production server: 42 entrance checks passed across 375, 430, 768, 1024 and 1440px. Observed real intermediate left/right/up transforms and opacity changes, verified all 21 entrance targets finish visible, no replay on scrolling back, no horizontal overflow during scrolling/entrances, equal card heights and existing 2/4-column layout. Captured screenshots and inspected mobile/desktop results.
+- Browser verified initial reduced motion, changing the preference during an entrance, changing it back, JavaScript-disabled readability with all content/links server-rendered, and zero entrance targets on /submit-request with its form present. A live-preference edge case found during development was corrected and these checks re-run successfully.
+- Re-ran 13 actual-browser service-flip/navigation checks: 1?2?3?4?1, only one automatic back at a time, approximately 2400ms back phase / 1400ms front phase including rotations, 400ms CSS transition, hidden/aligned 3D faces, manual/Enter toggles, focus outlines, hover/focus/hidden-tab pause, resume and reduced-motion manual support all passed.
+- Total final browser assertions: 55 passed, no unexpected JavaScript exceptions and no API submissions. Temporary scripts/results/screenshots are at %TEMP%/assignment-buddy-browser-audit-20261107 (entrances.json, animations.json, entrances-home-*.png, entrances-no-javascript.png). Isolated test browser/server closed after verification; personal browser and existing development server left alone.
+
+### Scope / Remaining Checks
+- Submit Request source/form, API, SMTP, Turnstile, Redis, attachments, Navbar, website content, images and SEO were not changed. No real requests/emails, Git initialization, push or deployment performed.
+- Safari/Firefox, physical touch devices and real assistive-technology checks remain manual; verified viewport results are Chrome-based. No remaining issue identified in the tested entrance/flip behavior.
+- npm install reported 8 moderate dependency advisories. Their remediation was not evaluated or applied as part of this focused animation change; no automatic audit fixes or unrelated dependency upgrades were performed.
+- Implementation reference: https://motion.dev/docs/react-scroll-animations (whileInView and once-only viewport entrances).

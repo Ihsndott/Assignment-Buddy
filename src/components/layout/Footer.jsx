@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 
 export default function Footer() {
+  const isHome = usePathname() === "/";
   const [year, setYear] = useState("2026");
 
   useEffect(() => {
@@ -14,7 +17,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-auto border-t border-white/10 bg-[#071F50] py-8 text-white">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <ScrollReveal disabled={!isHome} direction="fade" className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-10">
           <div className="min-w-0">
             <Link href="/" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
@@ -48,7 +51,7 @@ export default function Footer() {
         <p className="mt-7 border-t border-white/10 pt-5 text-center text-xs text-slate-300">
           © {year} Assignment Buddy. All rights reserved.
         </p>
-      </div>
+      </ScrollReveal>
     </footer>
   );
 }
