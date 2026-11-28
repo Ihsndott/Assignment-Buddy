@@ -5,7 +5,11 @@ import Script from "next/script";
 
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
-export default function TurnstileVerification({ onToken, resetKey, disabled, error }) {
+export default function TurnstileVerification({ resetKey, ...props }) {
+  return <VerificationWidget key={resetKey} {...props} />;
+}
+
+function VerificationWidget({ onToken, disabled, error }) {
   const containerRef = useRef(null);
   const widgetRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
@@ -43,13 +47,6 @@ export default function TurnstileVerification({ onToken, resetKey, disabled, err
       catch { setMessage("Verification is unavailable. Please reload the page or contact us on WhatsApp."); }
     }
   }
-
-  useEffect(() => {
-    if (!resetKey || widgetRef.current === null) return;
-    onToken(""); setVerified(false); setMessage("");
-    try { window.turnstile?.reset(widgetRef.current); }
-    catch { setMessage("Verification is unavailable. Please reload the page or contact us on WhatsApp."); }
-  }, [resetKey, onToken]);
 
   return (
     <div data-captcha-verification tabIndex={-1} className="min-w-0 scroll-mt-28 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#168B16]" aria-label="Security verification" aria-describedby="request-verification-message">

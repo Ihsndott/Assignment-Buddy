@@ -1,21 +1,22 @@
 export const SITE_NAME = "Assignment Buddy";
-export const HOME_TITLE = "Assignment Buddy | Assignment Guidance & Academic Support Sri Lanka";
-export const HOME_DESCRIPTION = "Get academic assignment guidance, ICT project support, presentation assistance, and study mentoring for ICBT, ESOFT, and other university students in Sri Lanka.";
+export const HOME_TITLE = "Assignment Help Sri Lanka | Assignment Buddy";
+export const HOME_DESCRIPTION = "Get personalized assignment guidance, ICT project support and final-year project mentoring for ICBT, ESOFT and university students across Sri Lanka.";
 
-export function resolveSiteUrl(value) {
+export function resolveSiteUrl(value, { production = false } = {}) {
   if (!value?.trim()) return null;
   let url;
   try { url = new URL(value.trim()); } catch { throw new Error("SITE_URL must be the public HTTPS origin, without a path, query, or credentials."); }
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  const hostname = url.hostname.replace(/\.$/, "");
+  const local = hostname === "localhost" || hostname.endsWith(".localhost") || /^127(?:\.\d{1,3}){3}$/.test(hostname) || hostname === "[::1]";
   if ((url.protocol !== "https:" && !(local && url.protocol === "http:")) || url.username || url.password || url.pathname !== "/" || url.search || url.hash) throw new Error("SITE_URL must be the public HTTPS origin, without a path, query, or credentials.");
-  return url.origin;
+  return production && local ? null : url.origin;
 }
 
-export const siteUrl = resolveSiteUrl(process.env.SITE_URL);
+export const siteUrl = resolveSiteUrl(process.env.SITE_URL, { production: process.env.NODE_ENV === "production" });
 
 export function pageMetadata({ title, description, path = "/" }, origin = siteUrl) {
   const url = origin ? new URL(path, origin).href : null;
-  const images = origin ? [{ url: new URL("/images/hero/student-hero.png", origin).href, width: 2048, height: 1366, alt: "University student holding a laptop" }] : [];
+  const images = origin ? [{ url: new URL("/images/hero/student-hero.webp", origin).href, width: 1600, height: 872, alt: "University student working on a laptop surrounded by open textbooks" }] : [];
   return {
     title, description,
     ...(url ? { alternates: { canonical: url } } : {}),
@@ -25,18 +26,54 @@ export function pageMetadata({ title, description, path = "/" }, origin = siteUr
 }
 
 export function publicSitemap(origin = siteUrl) {
-  return origin ? ["/", "/submit-request"].map((path) => ({ url: new URL(path, origin).href })) : [];
+  return origin ? [{ url: new URL("/", origin).href }] : [];
 }
 
 export function robotsRules(origin = siteUrl) {
   return { rules: { userAgent: "*", allow: "/", disallow: "/api/" }, ...(origin ? { sitemap: new URL("/sitemap.xml", origin).href } : {}) };
 }
 
-export function organizationData(origin = siteUrl) {
-  return {
-    "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME,
+export function homepageStructuredData(origin = siteUrl) {
+  const homeUrl = origin ? new URL("/", origin).href : null;
+  const areaServed = { "@type": "Country", name: "Sri Lanka" };
+  const organization = {
+    "@type": "Organization",
+    name: SITE_NAME,
     description: "Independent academic guidance, ICT project mentoring, and presentation support for university students in Sri Lanka.",
-    telephone: "+94761015198", areaServed: { "@type": "Country", name: "Sri Lanka" },
-    ...(origin ? { "@id": `${origin}/#organization`, url: `${origin}/`, logo: `${origin}/images/logo/logo.jpg` } : {}),
+    telephone: "+94761015198",
+    email: "support@assignmentshelps.works",
+    areaServed,
+    ...(homeUrl && {
+      "@id": `${homeUrl}#organization`,
+      url: homeUrl,
+      logo: new URL("/images/logo/logo.webp", homeUrl).href,
+    }),
   };
+
+  const graph = [organization];
+  if (homeUrl) {
+    const provider = { "@id": organization["@id"] };
+    graph.push(
+      {
+        "@type": "WebSite",
+        "@id": `${homeUrl}#website`,
+        url: homeUrl,
+        name: SITE_NAME,
+        inLanguage: "en",
+        publisher: provider,
+      },
+      {
+        "@type": "Service",
+        "@id": `${homeUrl}#academic-support-service`,
+        url: `${homeUrl}#services`,
+        name: "Academic & Technical Support",
+        serviceType: "University assignment guidance and technical project mentoring",
+        description: HOME_DESCRIPTION,
+        provider,
+        areaServed,
+      },
+    );
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
 }

@@ -738,7 +738,7 @@ Audit only: no source/design/configuration/dependency changes were made. This Ta
 - Live PDF acceptance and browser behavior remain unverified. The actual uploaded PDF was not available to inspect and is not permanently stored; synthetic tests cannot establish provider policy for that specific document.
 - If the PDF attempt has a different/latest event, use its sanitized code/command/status to identify the actual stage. A captured ETIMEDOUT/CONN means connection failure; a DATA-stage negative reply would justify separate attachment/content/provider-policy investigation.
 - The physical reason for intermittent connection establishment is not established. Check the same Node environment's network/firewall/VPN/provider connectivity when it recurs; do not change ports, timeouts, HTML, or PDF processing on speculation. Any real controlled email test requires explicit approval. Older uncertain attempts should be reconciled before retrying.
-### PDF Investigation Follow-up � Browser Console Evidence (2026-11-07)
+### PDF Investigation Follow-up � Browser Console Evidence (2026-11-07)
 - Reviewed the supplied browser console and rechecked retained development mail diagnostics. The browser records HTTP 502 but provides no SMTP command/status or attachment correlation. Cloudflare iframe/CSP messages alone do not establish that server-side verification failed or that the PDF caused the email failure.
 - No newer identifiable PDF-specific SMTP event was found in the retained log; the available sanitized event remains ETIMEDOUT at CONN, outcome not_sent, without an SMTP response. No code, SMTP settings, or security changes are justified by this additional evidence.
 - Previous verification remains 50 tests passing and production build passing; documentation-only follow-up did not require repeating those checks. No real email was sent. To resolve the actual PDF attempt conclusively, capture its server terminal [request-mail] JSON (code, command, SMTP status, outcome only) and the matching POST response code/outcome, without tokens or personal data.
@@ -747,7 +747,7 @@ Audit only: no source/design/configuration/dependency changes were made. This Ta
 - Inspected the existing Nodemailer transport. Current local configuration selects port 465 with secure:true (implicit TLS from connection establishment); requireTLS:false does not disable implicit TLS. Default certificate validation remains enabled. No transport changes were necessary.
 - Ran Nodemailer verify() using the existing loaded configuration, without sendMail, envelope/message submission, or real email delivery. The restricted-environment attempt failed with EDNS/CONN; retry with network access succeeded in 2045ms, confirming connection, implicit TLS, and SMTP authentication at the time of this check. Credentials and mailbox addresses were not printed.
 - No connection problem was detected in the network-enabled check. One successful check cannot establish that earlier intermittent ETIMEDOUT/CONN failures are permanently resolved. Provider message/PDF acceptance and full team/student delivery on port 465 remain unverified by this connection-only check.
-- Verification: npm.cmd test � 50 passed, 0 failed. npm.cmd run build � passed. Existing Node module-type warning remains non-blocking.
+- Verification: npm.cmd test � 50 passed, 0 failed. npm.cmd run build � passed. Existing Node module-type warning remains non-blocking.
 - Only Task.md updated; templates, attachments, security, form, SMTP settings, and other source files unchanged. No email sent, push, or deployment.
 
 ## Delivered PDF / HTTP 502 Correlation Investigation (2026-11-07)
@@ -787,7 +787,7 @@ Audit only: no source/design/configuration/dependency changes were made. This Ta
 - Success region is labelled by its H2 and receives programmatic focus when mounted; icon is decorative. Responsive padding/button width and wrapping reference prevent fixed-width overflow. No extra dependencies added.
 - Modified: src/components/forms/RequestForm.jsx. Created: src/lib/requestSuccessScreen.test.mjs. Documentation: appended Task.md.
 - Added four focused tests running the actual JSX component through existing Next Babel tooling and a state/ref harness, real submission-response helper and React server rendering: confirmed full success removes form; partial success removes form and shows warning; definite failure retains values/errors/fallback; uncertain failure retains values/warning and prevents resubmission. Also checked success focus target, reference and home link. All external responses mocked.
-- Verification: npm.cmd test � 55 passed, 0 failed. npm.cmd run build � passed with existing homepage, request, API and SEO routes. Browser visual/responsive and assistive-technology checks remain unverified because interactive browser testing was unavailable; markup and focus callback tested automatically.
+- Verification: npm.cmd test � 55 passed, 0 failed. npm.cmd run build � passed with existing homepage, request, API and SEO routes. Browser visual/responsive and assistive-technology checks remain unverified because interactive browser testing was unavailable; markup and focus callback tested automatically.
 - No real email sent, live external security requests, push, or deployment. No remaining implementation issue identified for this change; live SMTP reliability remains a separate previously documented concern.
 
 ## Final UI and Responsive Browser Verification (2026-11-07)
@@ -832,7 +832,7 @@ Audit only: no source/design/configuration/dependency changes were made. This Ta
 - Hero: heading enters from the left, description from the right, and buttons rise/fade with staggered delays. Preserved the current student image, its container, all text, colors and existing layout.
 - Services: heading enters from the left; outer card articles rise with gentle duration-based springs and index-based stagger. Inner 400ms CSS Y-axis flip, automatic sequence/timers, pause behavior, manual and keyboard controls are unchanged and run independently of the entrance transforms.
 - Why Choose Us: subtle alternating left/right benefit entrances with staggered timing. How It Works: heading enters from the right and steps rise sequentially with gentle springs. Final CTA: small heading zoom plus supporting text/button fades. Footer: subtle fade enabled only on the homepage; the request route's footer remains static.
-- All entrances use whileInView with viewport once:true, small 20�24px offsets (or scale 0.96) and short 0.6�0.7s transitions. Added homepage-only overflow-x-clip containment without altering body/request-page overflow behavior.
+- All entrances use whileInView with viewport once:true, small 20�24px offsets (or scale 0.96) and short 0.6�0.7s transitions. Added homepage-only overflow-x-clip containment without altering body/request-page overflow behavior.
 - SSR and initial hydration remain visible; entrance states are armed only after mounting, so content remains readable with JavaScript disabled and when IntersectionObserver is unavailable. Keyboard focus reveals content immediately. A cleaned-up useSyncExternalStore media-query subscription handles both initial and live reduced-motion changes, snaps to static visible content, and does not re-hide revealed content when the preference changes back. No per-frame React state or custom scroll-event loop added.
 
 ### Files Created / Modified
@@ -861,3 +861,330 @@ Audit only: no source/design/configuration/dependency changes were made. This Ta
 - Safari/Firefox, physical touch devices and real assistive-technology checks remain manual; verified viewport results are Chrome-based. No remaining issue identified in the tested entrance/flip behavior.
 - npm install reported 8 moderate dependency advisories. Their remediation was not evaluated or applied as part of this focused animation change; no automatic audit fixes or unrelated dependency upgrades were performed.
 - Implementation reference: https://motion.dev/docs/react-scroll-animations (whileInView and once-only viewport entrances).
+
+## Homepage Hero Redesign (2026-11-26)
+
+- Rebuilt the hero in `src/components/home/HeroSection.jsx` with a curved navy diagonal, academic line art, the requested copy and supporting labels, and a green WhatsApp Now link. Added responsive styling in `src/components/home/HeroSection.module.css`.
+- Reused the existing 1600 × 872 student photo at its original aspect ratio. Its opaque background is contained in a shaped frame. A true subject cutout would require a transparent-background asset.
+- Reused the existing Framer Motion entrances and reduced-motion handling. Hero content is present and visible in server-rendered HTML.
+- All 57 automated tests passed. The production build and targeted ESLint check passed.
+- Verified 375, 430, 768, 1024, and 1440px layouts in headless Chrome, including image sizing, horizontal overflow, reduced motion, and visibility with JavaScript disabled. The browser used fallback fonts because the sandbox blocked Google Fonts.
+- Verified the hero links to https://wa.me/94761015198 in a new tab and the existing Submit Request route returns HTTP 200. Live WhatsApp handoff was outside the local browser check.
+- Changes were limited to the hero and this history entry. Awaiting visual approval before any further changes.
+
+## Homepage Hero Refinement (2026-11-27)
+
+- Refined the hero heading to 44–50px on desktop with lighter weight and looser tracking. At 1440px, the navy heading and green location occupy two lines.
+- Aligned the copy and student photo in a shared desktop row. The desktop hero measures 580–620px across the checked widths. Reduced the image to a 570px maximum and softened the frame while preserving its aspect ratio.
+- Extended the curved navy field to the right edge, lowered the contrast of academic line art, and reduced the WhatsApp button padding. Existing content, animation behavior, navbar, and request flow were preserved.
+- All 57 automated tests passed. The production build and targeted ESLint check passed. Chrome checks at 375, 430, 768, 1024, and 1440px found no horizontal overflow. The CTA appeared within the initial 768px-high desktop viewport. Link attributes, reduced motion, and server-rendered visibility passed. Browser screenshots use fallback fonts because Google Fonts was blocked by the sandbox.
+- Awaiting visual approval. No push or deployment.
+
+## Unified Homepage Navbar and Hero (2026-11-27)
+
+- Integrated the compact homepage navbar with the hero's continuous curved navy and white background. Kept the Assignment Buddy logo, tagline, active Home indicator, Get Started link, and both WhatsApp links.
+- Kept the homepage copy and motion behavior, tightened the hero spacing, and reduced the photo's maximum width and corner rounding while preserving its proportions.
+- Added a connected right-edge navy treatment for tablet and mobile. The mobile drawer still uses its existing keyboard and focus handling. The Submit Request route continues to use the standard sticky header.
+- All 57 automated tests passed, along with the production build and targeted ESLint. Chrome checks at 375, 430, 768, 1024, and 1440px passed with no horizontal overflow. Verified the mobile menu, Escape and focus return, navigation to Submit Request, the white sticky header on that route, both WhatsApp destinations and new-tab attributes, and reduced motion.
+- Preview screenshots use fallback fonts because the browser sandbox blocked Google Fonts. Live WhatsApp handoff was outside the browser check. Awaiting visual approval. No push or deployment.
+
+## Homepage Background and Fixed Navbar (2026-11-27)
+
+- Applied the light-green theme background to the homepage, including the hero and the spaces between sections. Removed white section fills while retaining the service card backgrounds, navy accents, and footer.
+- Fixed the homepage navbar to the viewport and reserved its original space in the hero. At 50px, it transitions over 300ms to a solid light-green background with a subtle shadow, navy navigation text, and a green WhatsApp button with white text. Returning to the top restores the integrated state. Reduced-motion preferences disable the transition.
+- Verified the threshold, return to top, pinned header through the footer, and unchanged hero position at 375, 430, 768, 1024, and 1440px in Chrome. Verified the mobile menu and the original Submit Request header. Scrolled text contrast is 14.8:1 for navigation and 5.9:1 for the WhatsApp button.
+- All 57 automated tests, the production build, and targeted ESLint passed. Browser previews use fallback fonts because Google Fonts was blocked in the sandbox. Awaiting visual approval. No push or deployment.
+
+## About Assignment Buddy (2026-11-27)
+
+- Added the About section between the hero and Our Services with the requested heading, academic support copy, highlights, and independent-service disclaimer. The light-green editorial layout uses the headline as the left column until a suitable photograph is available.
+- Reviewed the project images. The hero photo is reserved for the hero, and the remaining assets are a logo and a composite design reference. Recommended asset: a 1440 × 1080px (4:3) WebP photograph of students discussing coursework or studying with laptops at public/images/about/students-studying.webp.
+- Reused ScrollReveal and added the Explore Our Services fragment link with a fixed-header offset, keyboard focus at the destination, and reduced-motion handling. The native link and section content work without JavaScript.
+- All 57 automated tests, the production build, and targeted ESLint passed. Chrome verified the layout without horizontal overflow at 375, 430, 768, 1024, and 1440px, including keyboard-triggered smooth scrolling, fixed-navbar clearance, reduced motion, and server-rendered visibility. Preview typography uses fallback fonts in the sandbox.
+- Awaiting visual approval. No push or deployment.
+
+## About Assignment Buddy Copy and Layout Refinement (2026-11-27)
+
+- Updated the About heading to “Your Assignment Support Partner” and adapted the reference’s message about overlapping deadlines and structured academic and technical guidance. [Reference About content](https://www.assignmentshelps.works/#home)
+- Set up four responsive highlight positions for experience, student count, availability, and specialist services. They currently describe coursework guidance, support across Sri Lanka, WhatsApp enquiries, and academic and technical project support. The reference’s experience, student count, and availability claims remain unconfirmed.
+- The About section will use public/images/about/students-studying.webp on the left after the asset is added and the homepage is rebuilt. The file is currently absent, so the text layout remains in use. The photo uses the existing left entrance animation when present.
+- All 57 automated tests, the production build, and targeted ESLint passed. Chrome checked 375, 430, 768, 1024, and 1440px, keyboard scrolling, reduced motion, and no-JavaScript visibility. The photo-present layout awaits the actual image. No push or deployment.
+
+## About Assignment Buddy Visual Polish (2026-11-27)
+
+- Vertically centered the supplied study photograph beside the desktop copy and preserved its 4:3 frame, rounded corners, and left entrance.
+- Reduced the heading scale by 10 percent, set the section label to brand green, and used bold 19px type for contrast on light green. Tightened the section and paragraph spacing, aligned the four highlight icons, and set the disclaimer in smaller muted navy type.
+- All 57 automated tests, targeted ESLint, and the production build passed. Chrome verified photo loading, desktop centering, 4:3 framing, mobile stacking, and no horizontal overflow at 375, 430, 768, 1024, and 1440px. The Services link, reduced motion, and no-JavaScript visibility passed. Previews use fallback fonts in the sandbox.
+- Awaiting visual approval. No push or deployment.
+
+## Our Services Redesign (2026-11-27)
+
+- Adapted the six reference categories as University Assignment Guidance, ICT Project Support, Final-Year Project Guidance, Academic Presentation Slides, Web Development Mentoring, and Mobile App Development Mentoring. The copy focuses on students' own coursework and technical mentoring. [Reference services](https://www.assignmentshelps.works/#home)
+- Updated the section to a one-, two-, or three-column grid. Kept the 3D deck, 400ms rotations, two-second back hold, one-second front pause, and manual flips. Added a pause/resume control and retained hover, focus, page visibility and reduced-motion handling.
+- Kept the Services anchor and fixed-navbar offset. All six full descriptions are visible in the static fallback.
+- All 57 automated tests, targeted ESLint, and the production build passed. Chrome checks passed at 375, 430, 768, 1024, and 1440px with equal card heights and no clipping or horizontal overflow. Verified the sequential six-card cycle and loop, timing, keyboard and touch flips, pause/resume, reduced motion, and JavaScript-disabled descriptions. Browser previews use fallback fonts in the sandbox.
+- Awaiting visual approval. No push or deployment.
+
+## Our Services UI Refinement (2026-11-27)
+
+- Matched the About section's heading hierarchy with the green OUR SERVICES label and navy Academic & Technical Support heading. Removed the underline, retained the section description, and tightened the spacing above the grid.
+- Reduced the card minimum height from 260px to 221px. Increased icon size from 25px to 28px and made the pause/resume control visually smaller while keeping its 44px target and keyboard focus treatment. Service copy, card colors, breakpoints, and flip logic were preserved.
+- All 57 automated tests, targeted ESLint, and the production build passed. Chrome verified equal card heights of 221–223px with no clipping or horizontal overflow at 375, 430, 768, 1024, and 1440px. The full timed sequence, keyboard and touch flips, pause/resume, reduced motion, and JavaScript-disabled descriptions passed.
+- Awaiting visual approval. No push or deployment.
+
+## Institutions We Support (2026-11-27)
+
+- Added the Institutions We Support section immediately after Our Services. Adapted the reference guidance for ICBT higher diploma and degree coursework, ESOFT Metro Campus modules, and OTHM Level 3–7 qualifications. Identified OTHM as a qualifications awarding organisation and included the independent-service disclaimer. [Reference institution guidance](https://www.assignmentshelps.works/#home)
+- Used academic icons because the project contains no authorized logos for these organizations. The section shows three blocks on tablet and desktop and stacks on mobile. Reused ScrollReveal for the heading, staggered blocks, and WhatsApp call-to-action.
+- All 57 automated tests, targeted ESLint, and the production build passed. Chrome verified 375, 430, 768, 1024, and 1440px with no clipping or horizontal overflow, and confirmed that keyboard activation opens the correct WhatsApp URL in a new tab. Reduced motion and JavaScript-disabled rendering passed. Preview fonts use sandbox fallbacks.
+- Awaiting visual approval. No push or deployment.
+
+## Institutions Section Navy Treatment (2026-11-27)
+
+- Applied a full-width solid navy background to Institutions We Support. Changed the label to light green, headings to white, supporting text and disclaimer to soft white, and the divider to translucent white. Preserved the existing cards, content, spacing, and animation.
+- Changed the WhatsApp button to brand green with white text. Used bold 19px lettering because this color pair measures 4.43:1 and meets the large-text contrast threshold. Other changed text pairs measure 9.37:1 or higher.
+- All 57 automated tests, targeted ESLint, and the production build passed. Chrome verified full-width rendering, contrast, no clipping or overflow at 375, 430, 768, 1024, and 1440px, WhatsApp new-tab behavior, reduced motion, and JavaScript-disabled content.
+- Awaiting visual approval. No push or deployment.
+
+## Institutions We Support Card Redesign (2026-11-27)
+
+- Rebuilt the section as a white panel with SVG corner curves and dots. Added equal-height desktop cards, highlighted ESOFT in brand green, and organized the existing institution guidance into three highlights per card.
+- Reworked the light-green CTA banner and placed the independent-service disclaimer below it. Retained the WhatsApp link and ScrollReveal entrances. The reference image was unavailable, so the implementation followed the written specification.
+- Used bold 19px text on brand green to meet the large-text contrast threshold at 4.43:1. Chrome verified equal row heights, responsive stacking, and no clipping or horizontal overflow at 375, 430, 768, 1024, and 1440px. WhatsApp keyboard activation, reduced motion, and JavaScript-disabled rendering passed.
+- All 57 automated tests, targeted ESLint, and the production build passed. Awaiting visual approval. No push or deployment.
+
+## Institutions Card Compact Layout (2026-11-27)
+
+- Aligned each institution icon beside its heading and matched heading, description, and highlight typography across all three cards. Used bold 19px card copy to retain accessible white text on brand green at 4.43:1. Navy on white measures 15.90:1.
+- Broadened the layered corner curves, enlarged the academic outline icons, and tightened the CTA banner. Kept the card copy clear of the artwork.
+- At 1440px, the cards measured 297px, about 22 percent shorter than the preceding 379px design. Chrome verified equal card heights, mobile stacking, and no clipping or horizontal overflow at 375, 430, 768, 1024, and 1440px. WhatsApp keyboard activation, reduced motion, and JavaScript-disabled rendering passed.
+- All 57 automated tests, targeted ESLint, and the production build passed. The reference image remained unavailable, so the refinement follows the written specifications. Awaiting visual approval. No push or deployment.
+
+## Institutions Typography Refinement (2026-11-27)
+
+- Set descriptions to 16px/400 and highlights to 15px/500, both with 1.5 line height. Retained the bold 20px institution headings and preserved the previously measured card heights using responsive minimum heights.
+- Changed the ESOFT surface to #147D14, which provides 5.29:1 contrast with white. Matched the WhatsApp button's 14px type to the navbar and reused the navbar's #137513 green to provide 5.86:1 contrast with white.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome confirmed typography, equal card heights, and no overflow at 375, 430, 768, 1024, and 1440px. WhatsApp activation, reduced motion, and JavaScript-disabled rendering passed.
+- No push or deployment.
+
+## Institutions Navy Panel and Hover States (2026-11-27)
+
+- Set the Institutions section in a rounded navy panel with a 16px outer margin on all sides. The surrounding light-green homepage, institution content, disclaimer, and WhatsApp action were preserved. Removed the panel's corner flourishes and tightened its spacing.
+- Unified the three equal-height cards with white resting surfaces and a dark-green #147D14 hover treatment. White hover text measures 5.29:1. Each card transitions in 300ms with a 4px lift, with movement and transitions disabled under reduced motion.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome verified the panel and responsive cards at 375, 430, 768, 1024, and 1440px, all three hover and reset states, WhatsApp keyboard activation, reduced motion, and JavaScript-disabled content.
+- Awaiting visual approval. No push or deployment.
+
+## Institutions Container Refinement (2026-11-27)
+
+- Changed the navy panel to an 8px radius, widened its outer margins responsively, and centered it at a maximum width of 1216px on wide screens. Set 32px vertical padding and 12–40px responsive horizontal content padding.
+- Kept the light-green label, removed the heading underline, and tightened the card, CTA, and disclaimer spacing. The cards are 8px shorter at 1440px. At 1024px the narrower cards grow to fit wrapped content.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome verified all five viewport widths, equal card heights and no overflow, all three hover and reset states, WhatsApp keyboard activation, reduced motion, and JavaScript-disabled content.
+- Awaiting visual approval. No push or deployment.
+
+## ICT & Final-Year Project Support (2026-11-28)
+
+- Added the new section immediately after Institutions We Support. Adapted the reference's web, mobile, database, ICT, and capstone guidance to focus on students planning, building, testing, and documenting their own work. [Reference technical mentoring](https://www.assignmentshelps.works/#home)
+- Built a code-editor illustration with CSS and paired it with four divider-separated mentoring rows. Reused ScrollReveal and the existing WhatsApp destination for Discuss Your Project. The editor's hover caret animation is finite and respects reduced motion.
+- All 57 automated tests, targeted ESLint, and the production build passed. Chrome verified 375, 430, 768, 1024, and 1440px, no clipping or overflow, the editor caret hover and reduced-motion behavior, keyboard activation of the WhatsApp new tab, and server-rendered content with JavaScript disabled. Previews use fallback fonts in the sandbox.
+- Awaiting visual approval. No push or deployment.
+
+## Technologies We Support (2026-11-28)
+
+- Added three technology categories immediately after ICT & Final-Year Project Support. The reference lists the languages, React, Next.js, MongoDB, and MySQL, and mentions Node.js in its web mentoring copy. Flutter was not listed, so it remains pending confirmation. [Service reference](https://www.assignmentshelps.works/#home)
+- Added ten local SVGs and their license from Devicon v2.17.0. The section uses visible names, accessible image alternatives, centered category headings, equal-height containers, staggered entrances, and reduced-motion-aware hover styling. [Devicon v2.17.0](https://github.com/devicons/devicon/tree/v2.17.0)
+- All 57 automated tests, targeted ESLint, and the production build passed. Chrome verified 375, 430, 768, 1024, and 1440px, equal heights, no clipping or overflow, all ten local SVGs, hover scaling and border reset, reduced motion, and JavaScript-disabled rendering. Previews use fallback fonts in the sandbox.
+- Awaiting visual approval. No push or deployment.
+
+## Technologies Section Visual Refinement (2026-11-28)
+
+- Matched the section to the light-green homepage background and removed the bottom wave. Increased all ten logos from 40px to 46px and centered them on shadow-free 56px white circles.
+- Kept the navy category pills, thin green borders, existing content, and hover effects. The logo holders add 16px to the equal-height category containers at the tested widths.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome verified 375, 430, 768, 1024, and 1440px, all ten logo assets, no clipping or overflow, hover and reset, reduced motion, and JavaScript-disabled rendering.
+- Awaiting visual approval. No push or deployment.
+
+## Technologies Two-Row Layout (2026-11-28)
+
+- Moved Programming Languages and Frameworks & Tools into an equal-height first row with a wider language panel. Centered the narrower Databases panel below. On mobile all three panels stack.
+- Replaced navy pills with light-green bordered pills, navy titles, and green icons. Increased desktop logo holders to 84px with proportionally sized 56px marks and a subtle shadow. Kept all ten technologies and existing hover and entrance behavior.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome verified 375, 430, 768, 1024, and 1440px, including layout, logo loading, hover and reset, reduced motion, and JavaScript-disabled rendering.
+- The reference image was unavailable, so the implementation followed the written layout. Awaiting visual approval. No push or deployment.
+
+## Why Choose Assignment Buddy Redesign (2026-11-28)
+
+- Redesigned the existing section immediately after Technologies We Support using the supplied visual reference. Added the centered header and six benefit cards with green curved accents, Lucide icons, and staggered entrances. The benefits reflect the reference's tailored guidance, technical mentoring, WhatsApp communication, and project process. [Service reference](https://www.assignmentshelps.works/#home)
+- Prepared the center image slot and fade for public/images/why-choose-us/academic-support.webp. The asset is absent. Recommended: a 1200 × 1000px transparent WebP with a realistic laptop, graduation cap, and academic books. The current fallback shows two benefit columns on larger screens and one on mobile without an empty frame.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome verified all five viewport widths, equal card heights, no clipping or overflow, directional entrances, hover and reset, reduced motion, and JavaScript-disabled rendering. The actual image layout awaits the supplied asset. Previews use fallback fonts.
+- Awaiting visual approval. No push or deployment.
+
+## Why Choose Us Center Image (2026-11-28)
+
+- Rebuilt with the supplied public/images/why-choose-us/academic-support.webp. The existing image detection now renders the approved three-column desktop layout with three benefits on each side. The image sits above the benefits on tablet and mobile.
+- All 57 tests and the production build passed. Chrome verified image loading, desktop centering, responsive placement at 375, 430, 768, 1024, and 1440px, equal card heights, directional entrances, hover, reduced motion, and JavaScript-disabled rendering.
+- No component edits were needed. No push or deployment.
+
+## Interactive How It Works (2026-11-28)
+
+- Replaced the existing three-card layout with four step tabs, a selected-step panel, and the existing request route. The condensed process follows the reference's requirements intake, discussion, guidance, and feedback stages. [Process reference](https://www.assignmentshelps.works/#home)
+- Added Framer Motion transitions and a four-second progress timer. Autoplay loops, pauses during card interaction and when offscreen or in a hidden browser tab, and supports a dedicated pause/resume button. Manual selection resets progress. Reduced-motion users retain manual controls.
+- Kept the existing section anchor and server-rendered all four descriptions. The no-JavaScript layout displays the complete process with a working Get Started link.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome verified all five viewport widths, stable panel heights, all manual steps, keyboard navigation, hover and focus pause, reset, offscreen suspension, the complete four-second autoplay loop, reduced motion, and JavaScript-disabled descriptions. Previews use fallback fonts in the sandbox.
+- Awaiting visual approval. No push or deployment.
+
+## Frequently Asked Questions (2026-11-28)
+
+- Added the FAQ after How It Works using the supplied student WebP, a 35/65 desktop split, and a WhatsApp link. The section follows the written layout specification. The answers use the reference and current site services without promising prices, delivery times, academic results, or confidentiality. [Service reference](https://www.assignmentshelps.works/#home)
+- Added a keyboard-accessible accordion with ten server-rendered questions and answers. The first opens by default, only one can remain open, and the active question can collapse. Height, opacity, and icon transitions respect reduced motion. All answers remain readable with JavaScript disabled.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome verified layouts at 375, 430, 768, 1024, and 1440px, image loading, exclusive expansion, collapse, intermediate animation, keyboard navigation, WhatsApp new-tab activation, reduced motion, and no-JavaScript rendering.
+- Awaiting visual approval. No push or deployment.
+
+## Why Choose Us Section Frame (2026-11-28)
+
+- Wrapped the heading, description, center image, and six benefit cards in a responsive 2px navy frame with 12px corners. Added screen-edge gutters and balanced inner padding while retaining the light-green surface. The frame has no shadow or gradient.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome checked the frame at 375, 430, 768, 1024, and 1440px and confirmed the existing card layout, image placement, hover, reduced motion, and JavaScript-disabled rendering.
+- Awaiting visual approval. No push or deployment.
+
+## Why Choose Us Frame Color (2026-11-28)
+
+- Changed only the outer 2px border color from #071F50 to #527BB5. No push or deployment.
+
+## Homepage WhatsApp Request CTA (2026-11-28)
+
+- Replaced the existing CTA with a compact navy panel, a desktop divider, three service highlights, and a white WhatsApp request form. The form stacks on mobile and shows the required Institution Name field only when Other is selected.
+- The browser trims and validates the fields, encodes the formatted request with encodeURIComponent, and opens WhatsApp at +94761015198 in a new tab. The student sends the message there. The CTA makes no email API calls and writes no form data to logs, analytics, or local storage. The existing Submit Request page and backend were preserved.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome verified all five viewport widths, required and email validation, the Other field, exact message formatting and encoding of punctuation and Unicode, reduced motion, and the no-JavaScript WhatsApp link. The handoff was intercepted locally to verify the URL without sending a message.
+- Awaiting visual approval. No push or deployment.
+
+## Footer Redesign (2026-11-28)
+
+- Rebuilt the shared footer as a full-width navy section with the existing logo, four desktop columns, desktop-only dividers, and the independent-service disclaimer. The copyright year is derived from the date and refreshed on hydration.
+- Added Quick Links to Home, About Us, Our Services, FAQ, and Get Started. The six service links lead to the existing Services section. Added scroll clearance to the existing About and FAQ anchors for the fixed navbar.
+- Added the public contact email from the Assignment Buddy reference and kept the existing WhatsApp number. No additional social accounts or policy links were verified. [Public contact reference](https://www.assignmentshelps.works/#home)
+- All 57 tests, targeted ESLint, and the production build passed. Chrome verified all five viewport widths, all footer link destinations, fixed-navbar clearance, navigation from Submit Request back to FAQ, keyboard activation of WhatsApp, and the year in the JavaScript-disabled footer. The email link was verified without sending an email.
+- Awaiting visual approval. No push or deployment.
+
+## Single-Page Homepage Navigation (2026-11-28)
+
+- Shared one set of five homepage anchor links between the navbar, mobile menu, and footer. Added unique section IDs, fixed-header clearance, reduced-motion-aware smooth scrolling, and a green current-section indicator that follows the scroll position. Mobile selection closes and unlocks the menu.
+- Changed the How It Works button destination to Contact Us, permanently redirected /submit-request to /#contact, and removed the old route from the sitemap. Updated the two FAQ answers that referred to the old request workflow. The WhatsApp quick request form, request handling code, and security configuration were preserved.
+- All 57 tests, targeted ESLint, and the production build passed. Chrome verified all five viewport widths, smooth and reduced-motion scrolling, active-link tracking, mobile menu closure, Back/Forward, direct anchor URLs, the 308 redirect, and the updated sitemap. Reverified the WhatsApp form with intercepted handoffs, including validation and message encoding, with no requests to the email API.
+- Awaiting visual approval. No push or deployment.
+
+## Desktop Navbar Alignment (2026-11-28)
+
+- Decoupled the desktop navbar's horizontal layout from the hero. Moved the logo and brand 66–77px left at the tested desktop widths, placed the five links closer to the brand, and preserved the WhatsApp button's right edge.
+- Chrome verified matching initial and scrolled geometry at 375, 430, 768, 1024, 1280, 1440, and 1920px. Mobile layout, active underline, logo size, and horizontal fit passed. Targeted ESLint and the production build passed.
+- No push or deployment.
+
+## Desktop Navbar Link Spacing (2026-11-28)
+
+- Moved the desktop link group 90px right on wide screens and used a smaller shift at compact desktop widths so the links fit comfortably on the light side of the hero. Increased the gaps between links by 2px. The logo, WhatsApp button, and mobile layout retain their positions.
+- Verified placement at 375, 430, 768, 1024, 1280, 1440, and 1920px in Chrome. Initial and scrolled layouts matched, with the 1024px link group moving 56px right. Targeted ESLint and the production build passed. No push or deployment.
+
+## Footer Width and Transparent Logo (2026-11-28)
+
+- Increased the footer content maximum width to 1600px, set 48–64px desktop gutters, and distributed the four columns evenly. Kept the mobile and tablet stacking, existing link destinations, vertical dividers, and footer typography.
+- Reused the navbar's transparent PNG and removed the footer logo's white backing. Removed only the duplicate disclaimer above the footer and kept the bottom footer disclaimer.
+- Chrome verified the footer at 375, 430, 768, 1024, 1440, and 1920px, including column widths, gutters, transparency, disclaimer placement, link destinations, and no overflow. Targeted ESLint and the production build passed. No push or deployment.
+
+## Stage 5 Homepage SEO (2026-11-28)
+
+- Set the homepage title and description as specified. Canonical, Open Graph, Twitter, and sitemap URLs use the configured public HTTPS SITE_URL. Production builds omit origin-dependent metadata for a blank or loopback origin. The social image uses the existing 1600 × 872 hero image with accurate descriptive alt text, and the favicon remains in place.
+- Added a linked Organization, WebSite, and Service JSON-LD graph using the verified logo, contact details, and Sri Lanka service area. Retained the visible FAQ without FAQPage markup because Google retired FAQ rich results. [Google Search documentation updates](https://developers.google.com/search/updates)
+- Refined copy about online support, ICBT and ESOFT assignment help, ICT projects, final-year projects, and programming mentoring. Kept the existing heading hierarchy, image layouts, and animations. Restored the small white backing behind the footer logo.
+- Kept optional GOOGLE_SITE_VERIFICATION support. The local environment has a loopback SITE_URL and no verification token. The real public HTTPS origin and Search Console token still need to be configured for deployment.
+- All 58 tests and production builds passed. Targeted ESLint passed with the existing Google Fonts warning. Inspected rendered production HTML with both a reserved HTTPS test origin and the normal local configuration. Verified canonical and social metadata, JSON-LD provider references, the favicon, the homepage-only sitemap when configured, robots directives, and the 308 redirect to /#contact.
+- Chrome verified all five viewport widths, exactly one H1 and the existing H2/H3 hierarchy, valid internal anchors, image loadability and alt attributes, and crawlable animated content with JavaScript disabled. Restored the normal local build after testing. Search Console verification and indexing were not performed.
+- Awaiting approval. No push or deployment.
+
+## Stage 6 Image Loading and Performance (2026-11-28)
+
+- Next.js 16.4.5 already preloaded the hero. The cold-browser trace showed the decoded image becoming transparent when its ScrollReveal wrapper armed after hydration, then fading back in. Removed only the image reveal and added a 10 × 5px WebP blur generated from the actual photograph using Sharp 0.35.5. Its measured dominant color, #F8F8F8, is the CSS fallback.
+- Kept a single non-lazy hero preload with no competing loading or fetchPriority prop, and matched the responsive sizes to the existing frame. Removed the navbar logo preload. Below-the-fold images remain lazy, with reserved dimensions or aspect ratio. The approved image geometry and all other animations were preserved.
+- Converted the hero (114,570 → 99,242 bytes), transparent logo (220,346 → 134,094 bytes), and archived UI reference (123,785 → 82,870 bytes) to WebP without changing their dimensions. The original hero had JPEG bytes despite its PNG filename. The logo conversion is lossless for visible pixels and alpha.
+- Updated live image references, sharing metadata, Organization logo, tests, and the README asset path. Removed the superseded originals and the unused 159,533-byte legacy JPEG logo after checking references. Kept the already-WebP About, Why Choose Us, and FAQ images, SVG technology marks and icons, and the ICO favicon.
+- Kept the default Next.js image loader. Verified the local optimizer serves WebP. Netlify's OpenNext adapter documents Image CDN support, but this build was not deployed or measured on Netlify. [Netlify Next.js documentation](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/)
+- Lighthouse 13.6.0 and Chrome 157 measured one matched cold-browser run per device before and after, using DevTools network throttling with unavailable Google Fonts hosts blocked in both runs. Mobile used 150ms latency, 1.6/0.75Mbps down/up, and 2× CPU slowdown. Desktop used 40ms latency, 10/3Mbps, and 1× CPU. An exploratory mobile run with unavailable fonts and 4× CPU timed out and was excluded from the matched results.
+
+| Metric | Mobile before → after | Desktop before → after |
+| --- | ---: | ---: |
+| Lighthouse performance | 75 → 82 | 98 → 98 |
+| FCP | 2,177 → 1,577 ms | 745 → 764 ms |
+| LCP | 2,244 → 1,602 ms | 745 → 822 ms |
+| CLS | 0 → 0 | 0 → 0 |
+| TBT | 948 → 703 ms | 87 → 103 ms |
+| All image transfer | 53,726 → 51,088 bytes | 39,504 → 38,380 bytes |
+| Hero transfer | 19,244 → 18,116 bytes | 14,928 → 14,422 bytes |
+| Hero request start | 376 → 300 ms | 104 → 113 ms |
+| Hero response end | 952 → 934 ms | 169 → 240 ms |
+
+- The separate throttled paint trace showed the baseline image decoded around 920 ms and hidden at 2,437 ms. The updated hero showed its blur before decoding and stayed at opacity 1. The flash fix is distinct from Lighthouse LCP. Mobile improved in this sample; desktop scored the same and had slower paint timings in this sample.
+- All 58 tests, targeted ESLint, and the final production build passed. Chrome verified 375, 430, 768, 1024, and 1440px, image routes, the local WebP optimizer, one hero preload, lazy secondary images, no unexpected console errors, reduced motion, and JavaScript-disabled rendering. Mobile DPR 2 chose 750w and 828w variants at 375px and 430px.
+- Awaiting approval. No push or deployment.
+
+## Stage 7 Final Functionality and Security Testing (2026-11-28)
+
+| ID | Feature | Expected | Actual | Status |
+| --- | --- | --- | --- | --- |
+| NAV-01 | Homepage navigation | Five links, smooth scroll, visible targets, active state, mobile closure, history | Chrome verified in-page navigation, direct URLs, active scroll tracking, and Back/Forward after the anchor fix | Pass |
+| NAV-02 | Footer, redirect, and 404 | Valid internal targets, legacy 308 to /#contact, missing route returns 404 | Targets resolved, redirect and 404 verified. WhatsApp links used the configured number | Pass |
+| UI-01 | Responsive homepage | Ten sections and no horizontal overflow at 375, 430, 768, 1024, 1440, and 1920px | Chrome and Edge smoke checks passed, including institution, technology, and benefit hover states | Pass |
+| UI-02 | Services | Six sequential flips, manual keyboard and touch controls, pause/resume, accessible fallbacks | Chrome verified the full rotation and reduced-motion and JavaScript-disabled states | Pass |
+| UI-03 | How It Works | Four-second rotation, working controls, accessible fallbacks | Chrome verified loop, keyboard selection, progress reset, pause/resume, offscreen suspension, reduced motion, and JavaScript-disabled descriptions | Pass |
+| UI-04 | FAQ | Ten usable questions, one answer at a time, keyboard and motion support | Chrome verified five widths, entrance and accordion animations, default open and collapse states, keyboard controls, the WhatsApp destination, reduced motion, and JavaScript-disabled content | Pass |
+| UI-05 | Floating WhatsApp button | Floating contact control available | The existing homepage has inline WhatsApp links throughout. A floating control is absent | Fail |
+| FORM-01 | Quick request validation | Reject empty fields, invalid email, whitespace-only values, incomplete Other selection, and excessive input | Chrome verified validation and the encoded length limit | Pass |
+| FORM-02 | WhatsApp handoff | Exact encoded multiline template, destination +94761015198 on desktop and mobile, no false delivery confirmation | Captured the new-tab URL, round-tripped Unicode and reserved characters, and observed no form API request or success message. No messages were sent | Pass |
+| SEC-01 | Legacy API | Restrict method, validate input and origin signals, enforce CAPTCHA and shared rate limit, protect mail transport | GET returned 405. Mocked tests passed for Turnstile, Upstash, origins, attachment restrictions, mail escaping and envelope checks. No emails were sent | Pass |
+| SEC-02 | Secret exposure and unsafe links | Keep secrets server-side, bound destinations, escape output | Six configured sensitive values absent from 27 client bundles. The local env file was ignored, and only the example env file was tracked. Reviewed redirect targets, external link attributes, JSON-LD, and safe API errors | Pass |
+| SEC-03 | Security response headers | Verify production HTTPS policy | Local HTTP lacked the reviewed defense-in-depth headers. Public Netlify HTTPS headers were unavailable | Not Tested |
+| SEC-04 | Dependency audit | Document all flagged dependencies | npm audit reported seven moderate findings in the dev dependency tree, including one underlying minimatch advisory and six dependent packages. Zero high or critical findings | Fail |
+| A11Y-01 | Accessibility | Semantic headings, alternative text, labels, keyboard controls, motion preferences | Scoped browser checks passed. Navy on light green measured 14.81:1 and white on dark green #147D14 measured 5.29:1. No formal WCAG conformance audit | Pass |
+| PERF-01 | Hero and responsive images | One preload, blur fallback, WebP, lazy secondary images, clean console | Cold Chrome image checks passed across five widths. Local image optimizer returned WebP. No unexpected console or network errors in the image run | Pass |
+| PERF-02 | Lighthouse repeat | Record matched cold-cache mobile and desktop runs | Mobile scored 80 and desktop scored 98. CLS was 0 on both | Pass |
+| SEO-01 | Metadata and crawlability | Valid local HTML, one H1, valid anchors, JSON-LD, robots, and sitemap with legacy route excluded | Production HTML and no-JavaScript checks passed with loopback fallback. Public canonical, social URLs, and sitemap origin require a real HTTPS SITE_URL | Pass |
+| BROWSER-01 | Firefox and Safari/WebKit | Supplemental browser coverage | Neither browser engine was installed. Mobile checks used emulation | Not Tested |
+| BUILD-01 | Automated tests and production build | Both complete successfully | 58 of 58 tests passed and the Next.js production build succeeded | Pass |
+| LINT-01 | ESLint | Targeted and full lint both pass | Targeted lint passed. Full lint reported seven inherited errors in retired request-form code and test helpers, plus one Google Fonts warning | Fail |
+
+- Medium, fixed. Some direct section URLs landed under the fixed header as server-rendered content changed height. Navbar briefly restores only the initial anchor and stops on user input or history navigation.
+- Low, fixed. The WhatsApp form could generate an impractically long URL. It now rejects encoded message drafts over 6,000 characters with an inline alert. Stage 7 changed Navbar.jsx, WhatsAppRequestForm.jsx, and this log.
+- Low, open. The requested floating WhatsApp button is absent from the approved layout. The inline contact controls were kept pending a design decision.
+- The retired POST /api/requests route still accepts public traffic. Confirm any consumers and disable the public route if unused while retaining its implementation. Review CSP, frame protection, content-type protection, referrer policy, permissions policy, and HTTPS HSTS on the production host.
+- The moderate npm advisories are confined to development tooling in this lockfile. No dependency upgrades were applied. [minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+- Git status and diff were reviewed, and git diff --check passed. Prior working-tree changes were kept.
+- Production approval remains pending. Set the real HTTPS SITE_URL and verify the production sitemap, metadata, and headers. Search Console verification and indexing were outside this test run. No push, merge, or deployment.
+
+Lighthouse 13.6.0 used the same local cold-cache throttle settings as Stage 6 and blocked unavailable Google Fonts hosts in both stages. Each result is a single run.
+
+| Metric | Mobile Stage 6 to 7 | Desktop Stage 6 to 7 |
+| --- | ---: | ---: |
+| Performance score | 82 to 80 | 98 to 98 |
+| FCP | 1,577 to 1,689 ms | 764 to 782 ms |
+| LCP | 1,602 to 1,738 ms | 822 to 782 ms |
+| CLS | 0 to 0 | 0 to 0 |
+| TBT | 703 to 774 ms | 103 to 103 ms |
+| All image transfer | 51,088 to 51,092 bytes | 38,380 to 38,380 bytes |
+| Hero transfer | 18,116 to 18,118 bytes | 14,422 to 14,422 bytes |
+| Hero request start | 300 to 228 ms | 113 to 121 ms |
+| Hero response end | 934 to 1,518 ms | 240 to 235 ms |
+
+## Stage 7.1 Pre-Deployment Fixes (2026-11-28)
+
+- Restored the bottom-right WhatsApp link with the branded icon, visible keyboard focus, reduced-motion handling, safe-area spacing, and a collision check that hides the button when it would cover another control. The mobile menu also takes precedence. Inline contact links remain available without JavaScript.
+- Repository inspection found only the retired form and test fixtures using the old email endpoint. POST /api/requests now responds with a non-cacheable HTTP 410 without reading input or importing the email handler. The legacy form, request validation, attachment handling, Turnstile, Upstash, SMTP implementation, and environment settings are retained.
+- Added Next.js and Netlify security headers for application responses and CDN files. The CSP limits scripts, fonts, and connections to the same origin, blocks inline event handlers, frames, and objects, and allows Next.js prerendered inline scripts, inline animation styles, and image blur data URLs. Production omits eval. Next.js applies HSTS to forwarded HTTPS, and the Netlify CDN policy includes HSTS.
+- Fixed the ESLint diagnostics by binding legacy field handlers in JSX, remounting the Turnstile widget when its reset key changes, and correcting the test fixtures. Self-hosted the existing Inter and Poppins WOFF2 subsets with their OFL notices to resolve the Google Fonts warning and remove the external font requests.
+- Updated the development-only TypeScript ESLint dependency family from 8.72.1 to 8.74.0 through its existing compatible range. Its typescript-estree dependency now resolves minimatch 11.0.9. The seven moderate audit entries were minimatch and six dependent packages. The underlying issue concerned denial of service in glob processing, and the affected path was development tooling. Both the complete and production-only audits now report zero vulnerabilities. [minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+- Built locally with SITE_URL=https://assignment-buddy.netlify.app. Verified canonical, sitemap, robots, Open Graph, Twitter and JSON-LD in the production build. Documented Netlify's Builds scope and the optional Google verification token. The live site responded to a read-only HTTPS check on its existing deployment. Netlify settings were not changed, and headers for this new build still require a live check after deployment.
+- Automated tests passed 59 of 59, including a test that fails if the retired handler reads any request property. Repository-wide ESLint passed with zero errors or warnings. The production build and git diff --check passed. Only .env.example is tracked and .env.local remains ignored.
+- Chrome and Edge passed responsive smoke tests at 375, 430, 768, 1024, 1440, and 1920px. Chrome verified floating-button placement at all six widths and collision handling at the three mobile-menu widths, keyboard focus, reduced motion, hosted fonts, and a 410 response over HTTP. Local production headers passed, including HSTS when a forwarded HTTPS protocol was supplied. The cold-cache Chrome image check passed with a single hero preload, no broken images, no hydration or console errors, and working optimized WebP responses. WhatsApp quick request tests continued to pass.
+- Stage 7.1 files: .env.example, README.md, Task.md, netlify.toml, next.config.mjs, package-lock.json, public/fonts/, src/app/api/requests/route.js, src/app/fonts.css, src/app/layout.jsx, src/app/page.jsx, src/components/forms/RequestForm.jsx, src/components/forms/TurnstileVerification.jsx, src/components/home/FloatingWhatsApp.jsx, src/lib/requestSuccessScreen.test.mjs, src/lib/retiredRequests.test.mjs, and src/lib/scrollReveal.test.mjs.
+- Awaiting deployment approval. No push, merge, deployment, email, or WhatsApp message.
+
+## Favicon Optimization (2026-11-28)
+
+- Replaced the default Next.js favicon with a crop of the original Assignment Buddy illustration from public/images/logo/logo.webp. Removed the wordmark and tagline, tightened the crop, and centered the artwork on transparent square canvases without recoloring or distorting it. The source logo and its navbar and footer uses were unchanged.
+- Added src/app/icon.png (96 × 96) and src/app/apple-icon.png (180 × 180) and replaced src/app/favicon.ico with transparent 16 × 16, 32 × 32, and 48 × 48 frames. Next.js file-based metadata emits the icon and apple-touch-icon links. No manual or duplicate legacy references were found.
+- Verified HTTP 200, matching asset bytes, appropriate image content types, and dimensions for all three plain and metadata-generated URLs. The homepage exposes the links in its HTML and robots.txt permits crawling the icons. The square 96px PNG meets Google's recommended size. Search appearance remains at Google's discretion. [Google Search favicon guidelines](https://developers.google.com/search/docs/appearance/favicon-in-search)
+- Fresh Chrome and Edge profiles both selected the new favicon.ico and stored its 16px and 32px tab icon bitmaps. All 59 tests, repository-wide ESLint, the production build, and git diff --check passed.
+- Awaiting approval. No push or deployment.

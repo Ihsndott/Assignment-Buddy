@@ -1,28 +1,39 @@
+import { Code2, FilePenLine, GraduationCap } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import WhatsAppRequestForm from "./WhatsAppRequestForm";
+
+const highlights = [
+  { title: "Assignments", icon: FilePenLine },
+  { title: "ICT Projects", icon: Code2 },
+  { title: "Final-Year Projects", icon: GraduationCap },
+];
 
 export default function CTASection() {
   return (
-    <section aria-labelledby="cta-heading" className="bg-white pb-12 sm:pb-16">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="relative isolate overflow-hidden rounded-2xl bg-[#071F50] px-6 py-10 text-center sm:px-10 sm:py-12">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 -z-10 h-64 w-64 rounded-full border-[32px] border-white/5" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-16 -z-10 h-48 w-48 rounded-full bg-[#168B16]/15" />
-          <ScrollReveal as="h2" direction="zoom" id="cta-heading" className="font-poppins text-2xl font-bold text-white sm:text-3xl">Need Help With Your Next Assignment?</ScrollReveal>
-          <ScrollReveal as="p" direction="fade" delay={0.1} className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/90">
+    <section id="contact" aria-labelledby="cta-heading" className="bg-light-green px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-[1136px] items-center gap-6 rounded-xl bg-primary-navy p-4 sm:p-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8 lg:p-8">
+        <ScrollReveal direction="left" className="min-w-0">
+          <p className="mb-2 text-sm font-bold tracking-[0.1em] text-light-green">LET&apos;S GET STARTED</p>
+          <h2 id="cta-heading" className="max-w-[18ch] font-poppins text-[clamp(1.6875rem,3.15vw,2.7rem)] leading-tight font-semibold text-white">
+            Need Help With Your Next Assignment?
+          </h2>
+          <p className="mt-3 max-w-[38ch] text-base leading-relaxed text-white/90">
             Tell us what you&apos;re working on, and we&apos;ll help you find the right academic support.
-          </ScrollReveal>
-          <ScrollReveal direction="fade" delay={0.2} className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <Link href="/submit-request" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#137513] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#106410] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none">
-              Submit Your Request <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
-            </Link>
-            <a href="https://wa.me/94761015198" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none">
-              <MessageCircle size={18} className="shrink-0" aria-hidden="true" /> Chat on WhatsApp
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </ScrollReveal>
-        </div>
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-2 text-xs font-semibold text-white sm:gap-x-4">
+            {highlights.map(({ title, icon: Icon }) => (
+              <li key={title} className="flex items-center gap-1.5">
+                <span className="grid size-7 shrink-0 place-items-center rounded-md bg-light-green text-primary-green">
+                  <Icon aria-hidden="true" size={16} />
+                </span>
+                {title}
+              </li>
+            ))}
+          </ul>
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.1} className="min-w-0 lg:border-l lg:border-white/55 lg:pl-8">
+          <WhatsAppRequestForm />
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -1,49 +1,105 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import Image from "next/image";
+import { ClipboardCheck, Clock, Code2, GraduationCap, MessageCircle, Users } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { UserRoundCheck, Clock, Clock3, GraduationCap } from "lucide-react";
 
-const benefits = [
+const academicImage = "/images/why-choose-us/academic-support.webp";
+
+const benefitGroups = [
   {
-    title: "Personalized Guidance",
-    description: "Support tailored to individual course and assignment requirements.",
-    icon: UserRoundCheck,
+    direction: "left",
+    benefits: [
+      {
+        title: "Personalized Guidance",
+        description: "Academic support tailored to your individual learning requirements.",
+        icon: Users,
+      },
+      {
+        title: "Flexible Support",
+        description: "Online guidance that fits your learning needs.",
+        icon: Clock,
+      },
+      {
+        title: "Student-Focused Approach",
+        description: "Build your knowledge, skills and academic confidence.",
+        icon: GraduationCap,
+      },
+    ],
   },
   {
-    title: "Quick & Friendly Response",
-    description: "Our team aims to contact you within 2 hours of receiving your request to discuss your academic requirements.",
-    icon: Clock,
-  },
-  {
-    title: "Timely Support",
-    description: "Organized assistance based on your academic deadlines, without guaranteeing specific turnaround times.",
-    icon: Clock3,
-  },
-  {
-    title: "Student-Friendly Experience",
-    description: "A straightforward request process for ICBT, ESOFT, and other university students.",
-    icon: GraduationCap,
+    direction: "right",
+    benefits: [
+      {
+        title: "Technical Expertise",
+        description: "Practical guidance for programming and ICT projects.",
+        icon: Code2,
+      },
+      {
+        title: "Clear Communication",
+        description: "Discuss your requirements directly through WhatsApp.",
+        icon: MessageCircle,
+      },
+      {
+        title: "Structured Project Guidance",
+        description: "Support from initial planning to project documentation.",
+        icon: ClipboardCheck,
+      },
+    ],
   },
 ];
 
 export default function WhyChooseUs() {
+  const hasImage = existsSync(join(process.cwd(), "public", academicImage));
+
   return (
-    <section aria-labelledby="why-choose-heading" className="bg-[#F1F9F1] py-12 sm:py-16">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <ScrollReveal direction="left" className="mb-9 text-center">
-          <h2 id="why-choose-heading" className="font-poppins text-2xl font-bold text-[#071F50] sm:text-3xl">
+    <section id="why-choose-us" aria-labelledby="why-choose-heading" className="overflow-x-clip bg-light-green px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="mx-auto max-w-[1200px] rounded-xl border-2 border-[#071F50] px-3 py-5 sm:px-5 sm:py-6 lg:px-8">
+        <ScrollReveal direction="up" className="mb-6 text-center sm:mb-8">
+          <p className="mb-2 text-[19px] leading-tight font-bold tracking-[0.1em] uppercase text-primary-green">
+            Why Choose Us
+          </p>
+          <h2 id="why-choose-heading" className="font-poppins text-[clamp(1.6875rem,3.15vw,2.7rem)] leading-tight font-semibold text-primary-navy">
             Why Choose Assignment Buddy?
           </h2>
-          <div aria-hidden="true" className="mx-auto mt-3 h-1 w-12 rounded-full bg-[#168B16]" />
-          <p className="mt-4 text-base text-slate-600">Reliable academic guidance designed around your needs.</p>
+          <p className="mt-2 text-base leading-relaxed text-slate-600">
+            Supporting your academic journey with personalized guidance and practical expertise.
+          </p>
         </ScrollReveal>
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map(({ title, description, icon: Icon }, index) => (
-            <ScrollReveal as="li" direction={index % 2 === 0 ? "left" : "right"} delay={index * 0.07} key={title} className="min-w-0 rounded-xl p-4 transition-colors hover:bg-white/80 motion-reduce:transition-none">
-              <Icon size={28} strokeWidth={1.7} className="mb-4 text-[#168B16]" aria-hidden="true" />
-              <h3 className="mb-2 font-poppins text-lg font-semibold text-[#071F50]">{title}</h3>
-              <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+
+        <div className={`mx-auto grid gap-3 sm:grid-cols-2 sm:gap-4 ${hasImage ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)_minmax(0,1fr)]" : "max-w-[960px]"}`}>
+          {hasImage && (
+            <ScrollReveal direction="fade" className="mx-auto w-full max-w-[340px] self-center sm:col-span-2 lg:order-2 lg:col-span-1">
+              <div className="relative aspect-[6/5]">
+                <Image
+                  src={academicImage}
+                  alt="Laptop with a graduation cap and a stack of academic books"
+                  fill
+                  sizes="(min-width: 1200px) 330px, (min-width: 1024px) 28vw, 340px"
+                  className="object-contain"
+                />
+              </div>
             </ScrollReveal>
+          )}
+
+          {benefitGroups.map(({ direction, benefits }) => (
+            <ul key={direction} className={`grid min-w-0 auto-rows-fr gap-3 ${direction === "left" ? "lg:order-1" : "lg:order-3"}`}>
+              {benefits.map(({ title, description, icon: Icon }, index) => (
+                <ScrollReveal as="li" direction={direction} delay={index * 0.07} key={title}>
+                  <div className="relative isolate flex h-full min-h-24 items-center gap-3 overflow-hidden rounded-[2rem] bg-white px-4 py-3 shadow-sm transition-[translate,box-shadow] duration-300 before:absolute before:inset-y-0 before:left-0 before:-z-10 before:w-4 before:rounded-l-[2rem] before:border-l-4 before:border-primary-green/65 before:transition-colors before:duration-300 hover:before:border-primary-green motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md motion-reduce:transition-none motion-reduce:before:transition-none">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-light-green text-primary-green">
+                      <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="font-poppins text-base leading-snug font-semibold text-primary-navy">{title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-slate-600">{description}</p>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

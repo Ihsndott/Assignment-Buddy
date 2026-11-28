@@ -36,7 +36,7 @@ assignment-buddy/
 │       ├── logo/            # Official logo assets
 │       ├── hero/            # Hero illustrations and graphics
 │       ├── institutions/    # Partner and campus emblems
-│       └── ui-reference.jpg # Approved UI reference design
+│       └── ui-reference.webp # Approved UI reference design
 ├── src/
 │   ├── app/
 │   │   ├── layout.jsx       # Root layout (shared Navbar and Footer)
@@ -124,7 +124,9 @@ assignment-buddy/
 
 ---
 
-## SMTP setup (Stage 6)
+## Legacy SMTP setup (retired)
+
+The live homepage uses the WhatsApp quick request form. `POST /api/requests` returns HTTP 410 without parsing the body or calling SMTP, Turnstile, or Upstash. The notes below document the retained implementation for a future reactivation. The legacy form and its provider configuration are dormant.
 
 Requests are sent by Nodemailer to the configured team mailbox. After SMTP accepts the team notification, the student receives a separate confirmation with their name and request reference, without attachments. There is no application database, permanent upload storage, or WhatsApp automation. A student confirmation failure does not undo team acceptance: the form shows the reference and a warning not to submit again, with WhatsApp contact available. Neither email is automatically retried.
 
@@ -134,7 +136,7 @@ Requests are sent by Nodemailer to the configured team mailbox. After SMTP accep
 4. Set `SMTP_MAX_MESSAGE_BYTES` to your provider's documented **whole-message** limit in bytes (default 20971520 / 20 MiB). The application measures the compiled HTML/plain-text MIME email including base64 overhead, passes its size to SMTP, and reports an error if the configured limit or provider rejects it. Documents are never silently omitted.
 5. Restart `npm run dev` after changing credentials. For production use `npm run build` then `npm run start`. Windows PowerShell users may need `npm.cmd` when execution policy blocks `npm.ps1`.
 
-The form sends multipart data to `POST /api/requests`. Success is returned only after SMTP reports acceptance of the configured team recipient. **SMTP acceptance does not guarantee final inbox delivery.** References are random UUID-based values, not sequential database IDs or persisted lookup records.
+The retired form was designed to send multipart data to `POST /api/requests`. The retained handler reports success only after SMTP accepts the team message. **SMTP acceptance does not guarantee final inbox delivery.** References use random UUIDs and are not persisted.
 
 ### Limits and failure behavior
 
@@ -160,14 +162,20 @@ Tests mock SMTP transport; they never send real emails. They cover server valida
 
 ## Production SEO and Google Search Console
 
-1. Set `SITE_URL` in the production environment to the actual public HTTPS origin (including `https://`, without a path, credentials, query, or fragment). Set it **before `npm run build`**, then deploy the Node.js build with `npm run start` on a public host. Rebuild after changing this value; metadata, sitemap, and robots are generated at build time. Configure the hosting platform to redirect alternate domains/HTTP to that origin and keep preview/staging deployments outside search results through hosting controls.
+1. In Netlify's production context, set `SITE_URL=https://assignment-buddy.netlify.app` with **Builds** scope before running `npm run build`. Rebuild after changing this value because metadata, sitemap, and robots are generated at build time. Use `SITE_URL=http://localhost:3000` in the ignored `.env.local` for local development. Keep preview and staging deployments outside search results through hosting controls.
 2. Without `SITE_URL`, local builds still work, but canonical URLs, absolute social image URLs, domain-dependent Organization fields, and the sitemap declaration are omitted; `/sitemap.xml` contains no URLs. There is no invented domain or localhost canonical. A malformed configured URL stops the build. Localhost HTTP is accepted only for explicit local testing.
-3. Verify that `/`, `/submit-request`, `/robots.txt`, `/sitemap.xml`, and social/logo image assets are publicly reachable. The sitemap includes only the two public pages. Robots allows public crawling and disallows `/api/`; robots rules are not access control. Check production headers/hosting settings for accidental `noindex`, password protection, or crawl blocks. The application's public-page metadata permits indexing.
-4. Add the production website in [Google Search Console](https://search.google.com/search-console). For a Domain property, verify using the DNS record supplied by Google. Alternatively, create a URL-prefix property and choose HTML-tag verification: set `GOOGLE_SITE_VERIFICATION` to the token's content value only, rebuild/redeploy, then verify. Keep the verification record/tag in place. Follow [Google's ownership verification instructions](https://support.google.com/webmasters/answer/9008080).
-5. In Search Console's Sitemaps report, submit the deployed `/sitemap.xml`. Inspect both public page URLs using URL Inspection, run the live test, and request indexing if eligible. See [Google's URL Inspection guide](https://support.google.com/webmasters/answer/9012289/) and [recrawl guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). Neither sitemap submission nor an indexing request guarantees indexing or ranking.
+3. Verify the homepage, robots, sitemap, and social/logo assets after deployment. The sitemap lists only the homepage, and `/submit-request` redirects to `/#contact`. Robots allows public crawling and disallows `/api/`. Check production hosting settings for accidental `noindex`, password protection, or crawl blocks.
+4. Add the production website in [Google Search Console](https://search.google.com/search-console). For URL-prefix HTML-tag verification, set the optional `GOOGLE_SITE_VERIFICATION` variable with **Builds** scope to the content value Google supplies, rebuild, and verify. Leave it unset until you have the real token. Follow [Google's ownership verification instructions](https://support.google.com/webmasters/answer/9008080).
+5. In Search Console's Sitemaps report, submit the deployed `/sitemap.xml`. Inspect the homepage using URL Inspection and request indexing if eligible. See [Google's URL Inspection guide](https://support.google.com/webmasters/answer/9012289/) and [recrawl guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
 6. Monitor the Page indexing and Performance reports for crawl issues, impressions, clicks, queries, and click-through rate. Review searches relevant to academic guidance, ICT mentoring, and presentation support in Sri Lanka. Validate structured data and social previews against the deployed pages; the Organization schema does not claim university affiliation, ratings, reviews, addresses, or certifications.
 
 The implementation preserves the existing semantic headings, accessible navigation, responsive layout, optimized `next/image` usage, and font loading. Live mobile rendering, Core Web Vitals, Google indexing, and rankings still need deployment/browser verification; they have not been completed or guaranteed. `npm test` covers URL configuration, canonical/social metadata, public sitemap/robots rules, and verified structured data without contacting Google.
+
+### Production security headers
+
+Next.js defines headers for application responses and `netlify.toml` applies the same production policy to CDN files. Verify the effective headers on the HTTPS homepage, an optimized image, and the retired API after the approved deployment. HSTS uses a one-year policy for the current host. The CSP limits scripts and connections to the same origin, permits inline scripts for the prerendered Next.js hydration payload and inline styles for animations, and blocks framing and plug-ins. Inter and Poppins are self-hosted Google Fonts assets with their OFL notices in `public/fonts`.
+
+WhatsApp requires no provider environment variables. Retain existing SMTP, Turnstile and Upstash settings in the hosting environment if needed for future reactivation. The current application does not require them to serve the homepage or return the 410 response.
 
 ---
 
