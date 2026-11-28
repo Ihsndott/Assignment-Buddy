@@ -10,9 +10,9 @@ const require = createRequire(import.meta.url);
 const { transformSync } = require('next/dist/compiled/babel/core');
 const source = readFileSync(new URL('../components/ui/ScrollReveal.jsx', import.meta.url), 'utf8');
 const code = transformSync(source, { filename: 'ScrollReveal.jsx', presets: [['next/babel', { 'preset-env': { modules: 'commonjs' } }]], babelrc: false, configFile: false }).code;
-const module = { exports: {} };
-vm.runInNewContext(code, { module, exports: module.exports, require(name) { return require(name.startsWith('@babel/runtime/') ? 'next/dist/compiled/' + name : name); } });
-const ScrollReveal = module.exports.default;
+const fixtureModule = { exports: {} };
+vm.runInNewContext(code, { module: fixtureModule, exports: fixtureModule.exports, require(name) { return require(name.startsWith('@babel/runtime/') ? 'next/dist/compiled/' + name : name); } });
+const ScrollReveal = fixtureModule.exports.default;
 
 test('entrance enhancements server-render visible semantic content without JavaScript', () => {
   for (const [as, direction] of [['h1','left'],['p','right'],['div','up'],['h2','zoom'],['li','fade'],['article','up']]) {

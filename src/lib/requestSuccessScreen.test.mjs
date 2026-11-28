@@ -29,15 +29,17 @@ function mount(responseBody, status = 200) {
       return [states[index], value => { states[index] = typeof value === 'function' ? value(states[index]) : value; }];
     },
   };
-  const module = { exports: {} };
+  const fixtureModule = { exports: {} };
   vm.runInNewContext(code, {
-    exports: module.exports, module, AbortController,
+    exports: fixtureModule.exports, module: fixtureModule, AbortController,
     process: { env: { NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'mock-key' } },
     window: { setTimeout, clearTimeout, requestAnimationFrame: fn => fn() },
     require(name) {
       if (name.startsWith('@babel/runtime/')) return require('next/dist/compiled/' + name);
       if (name === 'react') return hooks;
-      if (name === 'next/link') return ({ href, children, ...props }) => React.createElement('a', { href, ...props }, children);
+      if (name === 'next/link') return function MockLink({ href, children, ...props }) {
+        return React.createElement('a', { href, ...props }, children);
+      };
       if (name === './TurnstileVerification') return () => null;
       if (name === '@/lib/requestValidation.mjs') return validation;
       if (name === '@/lib/submitRequest.mjs') return { submitRequest: (...args) => {
@@ -47,7 +49,7 @@ function mount(responseBody, status = 200) {
       return require(name);
     },
   });
-  const render = () => { stateIndex = 0; refIndex = 0; return module.exports.default(); };
+  const render = () => { stateIndex = 0; refIndex = 0; return fixtureModule.exports.default(); };
   return { render, calls: () => calls };
 }
 

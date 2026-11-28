@@ -87,7 +87,7 @@ export default function RequestForm() {
 
   function fieldProps(name, hint = false) {
     return {
-      id: id(name), name, required: true, value: values[name], onChange: changeValue,
+      id: id(name), name, required: true, value: values[name],
       onBlur: () => {
         const message = validateRequest(values)[name];
         setErrors((previous) => { const next = { ...previous }; if (message) next[name] = message; else delete next[name]; return next; });
@@ -169,7 +169,7 @@ export default function RequestForm() {
 
   const textField = (name, label, placeholder, extra = {}) => (
     <Field key={name} id={id(name)} label={label} error={errors[name]}>
-      <input {...fieldProps(name)} type="text" placeholder={placeholder} {...extra} />
+      <input {...fieldProps(name)} onChange={changeValue} type="text" placeholder={placeholder} {...extra} />
     </Field>
   );
 
@@ -198,7 +198,7 @@ export default function RequestForm() {
             {textField("fullName", "Full Name", "Enter your full name", { autoComplete: "name" })}
             {textField("email", "Email Address", "name@example.com", { type: "email", autoComplete: "email" })}
             <Field id={id("whatsapp")} label="WhatsApp Number" error={errors.whatsapp} hint="Include your country code for an international number, e.g. +94 76 101 5198.">
-              <input {...fieldProps("whatsapp", true)} type="tel" autoComplete="tel" placeholder="076 101 5198 or +94 76 101 5198" />
+              <input {...fieldProps("whatsapp", true)} onChange={changeValue} type="tel" autoComplete="tel" placeholder="076 101 5198 or +94 76 101 5198" />
             </Field>
           </div>
         </fieldset>
@@ -207,7 +207,7 @@ export default function RequestForm() {
           <SectionLegend icon={GraduationCap}>Academic Information</SectionLegend>
           <div className={gridClass}>
             <Field id={id("institute")} label="Institute" error={errors.institute}>
-              <select {...fieldProps("institute")}><option value="">Select your institute</option>{institutes.map((option) => <option key={option}>{option}</option>)}</select>
+              <select {...fieldProps("institute")} onChange={changeValue}><option value="">Select your institute</option>{institutes.map((option) => <option key={option}>{option}</option>)}</select>
             </Field>
             {values.institute === "Other" && textField("otherInstitute", "Specify Your Institute", "Enter your institute name", { autoComplete: "organization" })}
             {textField("course", "Course / Program", "e.g. BSc in Computing")}
@@ -219,13 +219,13 @@ export default function RequestForm() {
           <SectionLegend icon={ClipboardList}>Assignment Details</SectionLegend>
           <div className={gridClass}>
             <Field id={id("assignmentType")} label="Assignment Type" error={errors.assignmentType}>
-              <select {...fieldProps("assignmentType")}><option value="">Select assignment type</option>{assignmentTypes.map((option) => <option key={option}>{option}</option>)}</select>
+              <select {...fieldProps("assignmentType")} onChange={changeValue}><option value="">Select assignment type</option>{assignmentTypes.map((option) => <option key={option}>{option}</option>)}</select>
             </Field>
             <Field id={id("deadline")} label="Deadline" error={errors.deadline} hint="Select the date your assignment is due, using your local calendar. Choose today or a future date; support arrangements will be discussed with you.">
-              <input {...fieldProps("deadline", true)} type="date" min={today || undefined} />
+              <input {...fieldProps("deadline", true)} onChange={changeValue} type="date" min={today || undefined} />
             </Field>
             <Field id={id("requirements")} label="Assignment Requirements" error={errors.requirements} hint="Describe your topic, instructions, word count, and the guidance you need (20–3000 characters)." className="md:col-span-2">
-              <textarea {...fieldProps("requirements", true)} rows={5} minLength={20} maxLength={3000} placeholder="Tell us about your assignment and the support you need..." />
+              <textarea {...fieldProps("requirements", true)} onChange={changeValue} rows={5} minLength={20} maxLength={3000} placeholder="Tell us about your assignment and the support you need..." />
               <p className="mt-2 text-right text-xs text-slate-500" aria-label={`${values.requirements.length} of 3000 characters`}>{values.requirements.length} / 3000</p>
             </Field>
           </div>

@@ -54,3 +54,20 @@ body {
 .font-inter {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#home) {
+    scroll-behavior: smooth;
+  }
+}
+
+#about,
+#why-choose-us,
+#contact {
+  scroll-margin-top: 5rem;
+}
+
+#about-heading,
+#faq-heading {
+  scroll-margin-top: 7rem;
+}
