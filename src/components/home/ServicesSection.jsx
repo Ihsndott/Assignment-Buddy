@@ -8,38 +8,38 @@ const services = [
   {
     title: "University Assignment Guidance",
     icon: FilePenLine,
-    intro: "Understand your assignment brief and plan your coursework.",
-    detail: "Work through your course requirements, structure a literature review, and get feedback on the organization and formatting of your own draft.",
+    intro: "Make sense of your assignment brief and plan your academic report.",
+    detail: "Structure a literature review and get feedback on report formatting and Harvard or APA referencing in your own draft.",
   },
   {
     title: "ICT Project Support",
     icon: Database,
-    intro: "Get technical guidance for university software and database projects.",
-    detail: "Review your approach to software modules, database design and SQL queries. Use flowcharts to map technical decisions and explain how your system works.",
+    intro: "Get programming and database guidance for university ICT assignments.",
+    detail: "Bring your software brief or database design. We’ll help you understand the requirements and explain your technical decisions.",
   },
   {
     title: "Final-Year Project Guidance",
     icon: GraduationCap,
-    intro: "Plan your capstone from initial scope to project documentation.",
-    detail: "Define a manageable scope, break the work into milestones, and get feedback on your code architecture and project documentation.",
+    intro: "Plan your final-year project from proposal to documentation.",
+    detail: "Set a realistic project scope and milestones, then ask for feedback on how you explain your design and results.",
   },
   {
     title: "Academic Presentation Slides",
     icon: Presentation,
-    intro: "Prepare clear slides for coursework presentations and project defenses.",
-    detail: "Get feedback on slide structure, visual hierarchy, and layout in PowerPoint or Canva so you can explain your findings and decisions clearly.",
+    intro: "Prepare clear coursework slides in PowerPoint or Canva.",
+    detail: "Get feedback on slide order and layout so you can explain your findings clearly in a presentation or project defence.",
   },
   {
     title: "Web Development Mentoring",
     icon: Code2,
-    intro: "Build confidence with frontend, backend, and full-stack coursework.",
-    detail: "Walk through your own web application code, trace bugs, and discuss how the interface, server logic, and data layer fit together.",
+    intro: "Get mentoring on frontend, backend and full-stack web assignments.",
+    detail: "Walk through your web application and learn how the interface, server logic and data layer fit together.",
   },
   {
     title: "Mobile App Development Mentoring",
     icon: Smartphone,
-    intro: "Work through native or cross-platform app development assignments.",
-    detail: "Review your mobile interface, connect it to app data, and get guidance on debugging the logic behind screens and interactions.",
+    intro: "Get mentoring on native or cross-platform mobile app coursework.",
+    detail: "Review how users move between screens, how the app handles input, and how your mobile interface works with its data.",
   },
 ];
 
@@ -209,9 +209,9 @@ export default function ServicesSection() {
           <h2 id="services-heading" className="font-poppins text-[clamp(1.6875rem,3.15vw,2.7rem)] leading-tight font-semibold text-primary-navy">
             Academic &amp; Technical Support
           </h2>
-          <p className="mt-2 text-base text-slate-600">Academic support tailored to your university needs.</p>
+          <p className="mt-2 mb-8 text-base text-slate-600">Find university assignment guidance, presentation feedback and technical mentoring for your coursework.</p>
         </ScrollReveal>
-        <div className="mb-1 flex justify-end motion-reduce:mb-4">
+        <div className="hidden mb-1 flex justify-end motion-reduce:mb-4">
           <button
             type="button"
             disabled={!interactive}

@@ -1188,3 +1188,96 @@ Lighthouse 13.6.0 used the same local cold-cache throttle settings as Stage 6 an
 - Verified HTTP 200, matching asset bytes, appropriate image content types, and dimensions for all three plain and metadata-generated URLs. The homepage exposes the links in its HTML and robots.txt permits crawling the icons. The square 96px PNG meets Google's recommended size. Search appearance remains at Google's discretion. [Google Search favicon guidelines](https://developers.google.com/search/docs/appearance/favicon-in-search)
 - Fresh Chrome and Edge profiles both selected the new favicon.ico and stored its 16px and 32px tab icon bitmaps. All 59 tests, repository-wide ESLint, the production build, and git diff --check passed.
 - Awaiting approval. No push or deployment.
+
+## Hero Statistics Panel (2026-11-29)
+
+- Added the project-manager-supplied statistics directly below WhatsApp Now and above Supporting Your Academic Journey. Rendered the four items as an accessible server-rendered list with decorative Lucide icons. Used the existing fonts, light green background, navy text and thin dividers, with no new dependency or animation.
+- Verified equal-width columns, divider layout, text visibility, image separation and no horizontal overflow in Chrome at 375, 430, 768, 1024, 1440 and 1920px. Verified the two-column mobile layout and four-column tablet and desktop layout. Navy text measured 14.81:1 against light green. The requested icon colors are decorative and the text conveys every statistic.
+- All four statistics rendered with JavaScript disabled. The production browser run reported no hydration or console errors. It recorded one minor horizontal shift at 375px with a score of 0.000125 and no hero shifts at the other five widths. Verified the hero WebP loaded with a single image preload.
+- All 59 tests, repository-wide ESLint, the production build with the configured HTTPS origin and git diff --check passed. Awaiting UI approval. No commit, push, merge or deployment.
+
+## Hero Statistics Panel Clearance (2026-11-29)
+
+- Reduced the panel width by about 14–15% at the requested mobile, tablet, and wider desktop sizes. Applied a tighter cap at compact desktop sizes to clear the leftmost part of the existing SVG curve. Retained left alignment and equal columns, reduced horizontal padding, and tightened value tracking only where cell widths required it. No hero markup or other styling was changed.
+- Checked all six requested widths in Chrome. The panel stayed on light green, aligned with the heading and button, and had no horizontal overflow or text crossing column boundaries. Measured desktop clearance was approximately 22px at 1024px, 52px at 1440px, and 31px at 1920px with the browser scrollbar present.
+- All 59 tests, repository-wide ESLint, the production build and git diff --check passed. Awaiting UI approval. No commit, push or deployment.
+
+## Hero Top Spacing (2026-11-29)
+
+- Increased hero top padding by 36px on desktop, with a responsive increase below 1024px. Only the hero's outer top padding changed.
+- Verified all six requested widths in Chrome. The added space measured 12px at 375px and 430px, 19px at 768px, and 36px at 1024px, 1440px and 1920px. The statistics panel kept the same width and left alignment at every size. The desktop gap to the navy curve remained approximately 22px, 52px and 31px, respectively. No overflow or clipping was observed.
+- All 59 tests, repository-wide ESLint, the production build and git diff --check passed. Awaiting UI approval. No commit, push or deployment.
+
+## Footer Alignment and Copy (2026-11-29)
+
+- Matched the homepage footer gutters to the navbar, aligned the desktop column headings, and shifted grid space from Quick Links to Our Services. Kept the full-width navy background and desktop dividers. Added the requested description and disclaimer, with a single vertically aligned copyright row on desktop.
+- Extended the floating WhatsApp collision check to footer text with 12px clearance. The button keeps its existing appearance and returns when clear.
+- Chrome verified the footer at 375, 430, 768, 1024, 1440 and 1920px with no clipping or horizontal overflow. The disclaimer fit on one line at all three desktop widths. Verified the WhatsApp and mailto destinations without sending a message. The existing support@assignmentshelps.works mailbox remains pending client confirmation.
+- All 59 tests, repository-wide ESLint, the production build and git diff --check passed. Awaiting UI approval. No commit, push, merge or deployment.
+
+- Footer UI approved on 2026-11-29. The support@assignmentshelps.works mailbox remains pending client confirmation. Commit, push, merge and deployment remain on hold.
+
+## SEO Content Implementation (2026-11-29)
+
+- Refined homepage copy while retaining the approved footer, hero spacing, statistics, images, interactive layouts, and technical SEO configuration. Used natural variations of Sri Lanka assignment help, online academic support, university coursework guidance, ICBT, ESOFT and OTHM assignment help, programming and ICT mentoring, academic reports, Harvard and APA referencing, database guidance and final-year projects.
+- Technology recommendation for client review: add HTML and CSS under Languages & Web Fundamentals, Laravel under Frameworks & Tools, and Firebase under Databases & Backend Services if current mentoring support is confirmed. The current technology list remains unchanged.
+- Client confirmation remains pending for support@assignmentshelps.works and the evidence behind the existing hero claims about experience, student satisfaction, affordability and staffed 24/7 support. The approved panel and footer wording remain unchanged.
+
+### Before and after copy
+
+| Placement | Before | After |
+| --- | --- | --- |
+| Hero description | Get personalized academic guidance for university assignments, ICT projects, programming, research and final-year projects. Supporting ICBT, ESOFT and other higher education students across Sri Lanka. | Get help with university and ICT assignments, programming and final-year projects in Sri Lanka. We guide ICBT, ESOFT and other higher education students as they improve their own work. |
+| About highlight 1 | Coursework and assignment guidance | Understand assignment requirements |
+| About highlight 2 | Support for students across Sri Lanka | Plan reports and literature reviews |
+| About highlight 3 | Enquiries via WhatsApp | Get feedback on academic drafts |
+| About highlight 4 | Academic and technical project support | Work through technical and programming questions |
+| About lead | When assignment deadlines, projects and presentations pile up, it can be hard to know where to start. Assignment Buddy provides structured online academic support for university and higher education students across Sri Lanka. | Assignment Buddy provides online academic support for university and higher education students across Sri Lanka. Bring an assignment brief, a draft or a code sample, and we’ll help you work out what to tackle next. |
+| About detail | We help you interpret assignment briefs, plan your coursework and use feedback to improve your own work. Our guidance covers academic writing, ICT and programming assignments, presentations, research and final-year projects. | Get guidance on structuring an academic report, organising a literature review or improving a presentation. We also mentor students working through programming assignments, ICT projects and final-year coursework. |
+| Services introduction | Academic support tailored to your university needs. | Find university assignment guidance, presentation feedback and technical mentoring for your coursework. |
+| University assignment card intro | Understand your assignment brief and plan your coursework. | Make sense of your assignment brief and plan your academic report. |
+| University assignment card detail | Work through your course requirements, structure a literature review, and get feedback on the organization and formatting of your own draft. | Structure a literature review and get feedback on report formatting and Harvard or APA referencing in your own draft. |
+| ICT card intro | Get technical guidance for university software and database projects. | Get programming and database guidance for university ICT assignments. |
+| ICT card detail | Review your approach to software modules, database design and SQL queries. Use flowcharts to map technical decisions and explain how your system works. | Bring your software brief or database design. We’ll help you understand the requirements and explain your technical decisions. |
+| Final-year card intro | Plan your capstone from initial scope to project documentation. | Plan your final-year project from proposal to documentation. |
+| Final-year card detail | Define a manageable scope, break the work into milestones, and get feedback on your code architecture and project documentation. | Set a realistic project scope and milestones, then ask for feedback on how you explain your design and results. |
+| Presentation card intro | Prepare clear slides for coursework presentations and project defenses. | Prepare clear coursework slides in PowerPoint or Canva. |
+| Presentation card detail | Get feedback on slide structure, visual hierarchy, and layout in PowerPoint or Canva so you can explain your findings and decisions clearly. | Get feedback on slide order and layout so you can explain your findings clearly in a presentation or project defence. |
+| Web mentoring card intro | Build confidence with frontend, backend, and full-stack coursework. | Get mentoring on frontend, backend and full-stack web assignments. |
+| Web mentoring card detail | Walk through your own web application code, trace bugs, and discuss how the interface, server logic, and data layer fit together. | Walk through your web application and learn how the interface, server logic and data layer fit together. |
+| Mobile mentoring card intro | Work through native or cross-platform app development assignments. | Get mentoring on native or cross-platform mobile app coursework. |
+| Mobile mentoring card detail | Review your mobile interface, connect it to app data, and get guidance on debugging the logic behind screens and interactions. | Review how users move between screens, how the app handles input, and how your mobile interface works with its data. |
+| ICBT card | ICBT assignment help for higher diploma and degree students. | ICBT assignment help for higher diploma and degree students who need coursework or project feedback. |
+| ESOFT card | ESOFT assignment help and technical tutoring for Metro Campus coursework. | ESOFT assignment help for Metro Campus students working through computing, IT, software engineering or business modules. |
+| OTHM card | Assignment guidance for Levels 3 to 7 from OTHM, a qualifications awarding organisation. | OTHM assignment help for students working toward Levels 3–7 qualifications. OTHM is the awarding organisation. |
+| Software & web development | Work through web development assignments with software mentoring on frontend interfaces, backend logic, and debugging your code. | Build responsive websites and work through frontend and backend development or API integration. Bring your own code for review and debugging. |
+| Database & ICT projects | Review database schemas, normalization, and SQL queries. Use diagrams to explain how your ICT project works. | Review your database design, normalization and SQL queries. Use entity–relationship diagrams (ERDs) and flowcharts to explain how your ICT project works. |
+| Final-year project mentoring | Define a manageable scope, plan milestones, and get feedback on your architecture, test cases, and project documentation. | Get feedback on your final-year project proposal, scope and milestones. Review software architecture, test cases and project documentation as you build. |
+| Personalized guidance | Academic support tailored to your individual learning requirements. | Bring your marking rubric and identify what your assignment needs to cover. |
+| Flexible support | Online guidance that fits your learning needs. | Send a draft or code sample online and tell us what you want to work through. |
+| Student-focused approach | Build your knowledge, skills and academic confidence. | Use feedback to revise your own work and explain the choices you made. |
+| Technical expertise | Practical guidance for programming and ICT projects. | Trace a bug, review a SQL query or work through how your application handles data. |
+| Clear communication | Discuss your requirements directly through WhatsApp. | Share your deadline and questions on WhatsApp so we can clarify the brief. |
+| Structured project guidance | Support from initial planning to project documentation. | Break a project into milestones and review how you document each stage. |
+| Submit your requirements | Share your assignment or project details through our online form or WhatsApp. | Share your brief, marking rubric, deadline and the areas where you need guidance through the form or WhatsApp. |
+| Discuss your needs | Discuss your academic requirements, expectations and available guidance. | Discuss the scope of the guidance, timing and pricing before deciding whether to proceed. |
+| Receive academic guidance | Work through your assignment or project with personalized academic and technical support. | Get feedback on your draft, work through technical questions or review your code with a mentor. |
+| Review & improve | Review your work, clarify doubts and apply feedback to improve your understanding. | Use the feedback to revise your own work, improve your documentation and clarify anything you still don’t understand. |
+| Final-year FAQ | Yes. We can help you define your project scope, plan milestones, and review your approach to architecture, testing, and documentation. | Yes. We can review your proposal and help you plan the scope and milestones. As your project develops, ask for feedback on architecture, test cases or documentation. |
+| Programming FAQ | For programming assignment help, we offer technical mentoring in Python, Java, JavaScript, C#, PHP, React, Next.js, Node.js, MongoDB, and MySQL. Share your project brief so we can discuss the guidance you need. | Our programming assignment help covers Python, Java, JavaScript, C#, PHP, React, Next.js, Node.js, MongoDB and MySQL. Share your brief and the code you’ve tried so we can discuss reviewing or debugging it with you. |
+| Pricing FAQ | We do not list a fixed price on the site. Share your assignment brief or project requirements on WhatsApp to ask about the cost before deciding whether to proceed. | Share your brief, deadline and the areas where you need guidance on WhatsApp. Ask about the scope and cost before deciding whether to proceed. |
+| Deadline FAQ | Yes. Include your deadline and what you need help with when you contact us. We can then discuss what guidance is available in the time you have. | Include the submission date and the part you’re stuck on. We can discuss what guidance may be available before your deadline. |
+| Requirements FAQ | Use the quick request form in Contact Us to prepare a WhatsApp message, or send your requirements directly through WhatsApp. Include your assignment brief, deadline, and the areas where you need guidance. | Use the contact form to prepare a WhatsApp message or message us directly. Include your brief, marking rubric if available, deadline and the areas where you need help. |
+| WhatsApp privacy FAQ question | Is my personal information kept confidential? | What information does the WhatsApp form share? |
+| WhatsApp privacy FAQ answer | The quick request form prepares a WhatsApp message from the details you enter. You can review the message in WhatsApp before sending it to the Assignment Buddy team. Share only information relevant to your request and leave out passwords or sensitive personal details. | The form prepares a draft with the details you enter. You can review, edit or discard it in WhatsApp before sending. Leave out passwords, sensitive documents and personal details unrelated to your request. |
+| Online guidance FAQ | Yes. You can submit your requirements online or contact us through WhatsApp to discuss your coursework and the guidance you need. | Yes. We offer online assignment guidance to students across Sri Lanka. Share your brief through WhatsApp to discuss how we can review your work remotely. |
+| Academic integrity FAQ | No academic-integrity FAQ | Can you give feedback on work I’ve already started? Yes. Bring your own draft, slides or code. We can explain what to improve and help you understand the feedback. You remain responsible for the work you submit. |
+| WhatsApp message field | No message-field hint | Include your deadline, the type of assignment or project, and the part you want help with. |
+| WhatsApp handoff note | You will be redirected to WhatsApp to send your request. | This opens a draft in WhatsApp. Review it there and send it when you're ready. |
+
+### Scope and verification
+
+- Updated HeroSection.jsx, AboutSection.jsx, ServicesSection.jsx, InstitutionsSection.jsx, ProjectSupportSection.jsx, WhyChooseUs.jsx, HowItWorks.jsx, FAQSection.jsx and WhatsAppRequestForm.jsx in src/components/home, plus this log. The approved footer, technology list, metadata, security settings and application styles were left as supplied.
+- Tested the six service cards through their timed rotation, keyboard and manual interactions, pause/resume, and reduced-motion and JavaScript-disabled fallbacks. Verified the four-step autoplay and controls, all 11 FAQ items and keyboard interactions, all navigation targets, and the WhatsApp form's encoding and validation with the draft handoff intercepted.
+- The final production build passed. Chrome verified 375, 430, 768, 1024, 1440 and 1920px without clipping, overlap or horizontal overflow in the checked content. The footer stayed aligned and the statistics panel retained its width, position and at least 22px of measured desktop clearance. Verified the new copy in prerendered HTML, the existing title and single H1, and no hydration or console errors in the layout run.
+- All 59 tests, repository-wide ESLint and git diff --check passed. No commit, push, merge or deployment. Awaiting approval.

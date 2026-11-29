@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const controls = "a[href], button, input:not([type=hidden]), select, textarea, label, summary, [tabindex='0']";
+const collisionTargets = "a[href], button, input:not([type=hidden]), select, textarea, label, summary, [tabindex='0'], footer :is(h2, p, li)";
 
 export default function FloatingWhatsApp() {
   const link = useRef(null);
@@ -15,12 +15,13 @@ export default function FloatingWhatsApp() {
     function checkPlacement() {
       frame = undefined;
       const area = button.getBoundingClientRect();
-      const overlaps = Array.from(document.querySelectorAll(controls)).some((control) => {
-        if (control === button) return false;
-        const rect = control.getBoundingClientRect();
+      const overlaps = Array.from(document.querySelectorAll(collisionTargets)).some((target) => {
+        if (target === button) return false;
+        const rect = target.getBoundingClientRect();
+        const clearance = target.closest("footer") ? 12 : 6;
         return rect.width > 0 && rect.height > 0 &&
-          rect.right > area.left - 6 && rect.left < area.right + 6 &&
-          rect.bottom > area.top - 6 && rect.top < area.bottom + 6;
+          rect.right > area.left - clearance && rect.left < area.right + clearance &&
+          rect.bottom > area.top - clearance && rect.top < area.bottom + clearance;
       });
       setAvailable(!overlaps);
     }

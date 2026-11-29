@@ -7,10 +7,10 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 const photo = "/images/about/students-studying.webp";
 
 const highlights = [
-  "Coursework and assignment guidance",
-  "Support for students across Sri Lanka",
-  "Enquiries via WhatsApp",
-  "Academic and technical project support",
+  "Understand assignment requirements",
+  "Plan reports and literature reviews",
+  "Get feedback on academic drafts",
+  "Work through technical and programming questions",
 ];
 
 export default function AboutSection() {
@@ -45,10 +45,10 @@ export default function AboutSection() {
           <div className="min-w-0">
             {hasPhoto && <div className="mb-3">{heading}</div>}
             <ScrollReveal as="p" direction="right" delay={0.08} className="leading-relaxed text-primary-navy">
-              When assignment deadlines, projects and presentations pile up, it can be hard to know where to start. Assignment Buddy provides structured online academic support for university and higher education students across Sri Lanka.
+              Assignment Buddy provides online academic support for university and higher education students across Sri Lanka. Bring an assignment brief, a draft or a code sample, and we’ll help you work out what to tackle next.
             </ScrollReveal>
             <ScrollReveal as="p" direction="right" delay={0.14} className="mt-3 leading-relaxed text-primary-navy">
-              We help you interpret assignment briefs, plan your coursework and use feedback to improve your own work. Our guidance covers academic writing, ICT and programming assignments, presentations, research and final-year projects.
+              Get guidance on structuring an academic report, organising a literature review or improving a presentation. We also mentor students working through programming assignments, ICT projects and final-year coursework.
             </ScrollReveal>
 
             <ul className="mt-4 grid items-start gap-x-4 gap-y-2 text-sm leading-snug font-semibold text-primary-navy sm:grid-cols-2">

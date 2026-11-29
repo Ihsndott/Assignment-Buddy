@@ -9,22 +9,22 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 const steps = [
   {
     title: "Submit Your Requirements",
-    description: "Share your assignment or project details through our online form or WhatsApp.",
+    description: "Share your brief, marking rubric, deadline and the areas where you need guidance through the form or WhatsApp.",
     icon: FilePenLine,
   },
   {
     title: "Discuss Your Needs",
-    description: "Discuss your academic requirements, expectations and available guidance.",
+    description: "Discuss the scope of the guidance, timing and pricing before deciding whether to proceed.",
     icon: MessageCircle,
   },
   {
     title: "Receive Academic Guidance",
-    description: "Work through your assignment or project with personalized academic and technical support.",
+    description: "Get feedback on your draft, work through technical questions or review your code with a mentor.",
     icon: BookOpenCheck,
   },
   {
     title: "Review & Improve",
-    description: "Review your work, clarify doubts and apply feedback to improve your understanding.",
+    description: "Use the feedback to revise your own work, improve your documentation and clarify anything you still don’t understand.",
     icon: ClipboardCheck,
   },
 ];
@@ -105,11 +105,11 @@ export default function HowItWorks() {
           <h2 id="how-it-works-heading" className="font-poppins text-[clamp(1.6875rem,3.15vw,2.7rem)] leading-tight font-semibold text-primary-navy">
             Your Journey Starts Here
           </h2>
-          <p className="mt-2 text-base text-slate-600">Get the academic support you need in just four simple steps.</p>
+          <p className="mt-2 mb-6 text-base text-slate-600">Get the academic support you need in just four simple steps.</p>
         </ScrollReveal>
 
         {interactive && !reducedMotion && (
-          <div className="mb-1 flex justify-end">
+          <div className="hidden mb-1 flex justify-end">
             <button
               type="button"
               onClick={() => setPaused((value) => !value)}

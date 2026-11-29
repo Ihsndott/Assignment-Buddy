@@ -26,7 +26,8 @@ const services = [
 
 const linkStyle = "group inline-flex min-h-8 items-center gap-2 rounded-sm py-1 text-sm text-white transition-colors hover:text-green-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none";
 const iconStyle = "shrink-0 text-green-300 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none";
-const headingStyle = "mb-2 font-poppins text-base font-semibold text-white";
+const headingStyle = "mb-2 font-poppins text-base font-semibold text-white lg:mt-3";
+const homeGutters = "px-5 lg:pl-[max(clamp(16px,calc(7vw_-_64px),46px),calc((100%_-_1440px)/2_+_46px))] lg:pr-[calc(max(0px,(100%_-_1440px)/2)_+_clamp(40px,5.4vw,78px))]";
 
 function WhatsAppIcon() {
   return (
@@ -42,15 +43,15 @@ export default function Footer() {
 
   return (
     <footer className="mt-auto bg-primary-navy py-7 text-white sm:py-8">
-      <ScrollReveal disabled={!isHome} direction="fade" className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 xl:px-16">
-        <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-white/15">
+      <ScrollReveal disabled={!isHome} direction="fade" className={isHome ? homeGutters : "mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 xl:px-16"}>
+        <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.09fr)_minmax(0,0.67fr)_minmax(0,1.24fr)_minmax(0,1fr)] lg:gap-x-0 lg:divide-x lg:divide-white/15">
           <div className="min-w-0 lg:pr-5">
             <Link href="/#home" className="inline-flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               <Image src="/images/logo/logo.webp" alt="" width={48} height={48} className="size-12 shrink-0 rounded-md bg-white object-contain" />
               <span className="font-poppins text-base font-semibold text-white">Assignment Buddy</span>
             </Link>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/85">
-              Personalized academic guidance and technical project support for university students across Sri Lanka.
+            <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-white/85">
+              Assignment Buddy provides personalized university assignment help, ICT project support and final-year project guidance for ICBT, ESOFT and other higher education students across Sri Lanka.
             </p>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp (opens in a new tab)" className="group mt-3 grid size-11 place-items-center rounded-full border border-white/25 transition-colors hover:border-green-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none">
               <WhatsAppIcon />
@@ -103,10 +104,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-col gap-2 border-t border-white/15 pt-4 text-xs leading-relaxed text-white/85 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+        <div className="mt-5 flex flex-col gap-2 border-t border-white/15 pt-4 text-xs leading-relaxed text-white/85 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <p className="shrink-0">&copy; <span key={year ?? "initial"} suppressHydrationWarning>{year ?? initialYear}</span> Assignment Buddy. All rights reserved.</p>
-          <p className="max-w-xl lg:text-right">
-            Assignment Buddy is an independent academic support service and is not affiliated with or endorsed by any educational institution.
+          <p className="lg:text-right">
+            Assignment Buddy is an independent academic support service with no institutional affiliation or endorsement.
           </p>
         </div>
       </ScrollReveal>

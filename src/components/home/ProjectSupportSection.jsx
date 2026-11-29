@@ -6,7 +6,7 @@ const services = [
   {
     title: "Software & Web Development",
     icon: Code2,
-    description: "Work through web development assignments with software mentoring on frontend interfaces, backend logic, and debugging your code.",
+    description: "Build responsive websites and work through frontend and backend development or API integration. Bring your own code for review and debugging.",
   },
   {
     title: "Mobile App Development",
@@ -16,12 +16,12 @@ const services = [
   {
     title: "Database & ICT Projects",
     icon: Database,
-    description: "Review database schemas, normalization, and SQL queries. Use diagrams to explain how your ICT project works.",
+    description: "Review your database design, normalization and SQL queries. Use entity–relationship diagrams (ERDs) and flowcharts to explain how your ICT project works.",
   },
   {
     title: "Final-Year Project Guidance",
     icon: GraduationCap,
-    description: "Define a manageable scope, plan milestones, and get feedback on your architecture, test cases, and project documentation.",
+    description: "Get feedback on your final-year project proposal, scope and milestones. Review software architecture, test cases and project documentation as you build.",
   },
 ];
 
