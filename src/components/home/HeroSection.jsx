@@ -1,10 +1,17 @@
 import Image from "next/image";
-import { ArrowUpRight, BookOpen, CodeXml, GraduationCap, NotebookPen } from "lucide-react";
+import { ArrowUpRight, Award, BadgeDollarSign, BookOpen, CodeXml, GraduationCap, Headset, NotebookPen, Users } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import styles from "./HeroSection.module.css";
 
 const heroBlur = "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACwAQCdASoKAAUAAwBSJQBOgBsy3/8AAP71Rs5TC1rywdp+bY/QGL8GX7NUvA1S6psOzo7N9C5gAAAA";
+
+const statistics = [
+  { Icon: Award, iconColor: "#168B16", value: "5+", label: "Years Experience" },
+  { Icon: Users, iconColor: "#512DA8", value: "1000+", label: "Happy Students" },
+  { Icon: BadgeDollarSign, iconColor: "#F59E0B", value: "Affordable", label: "Prices for Students", word: true },
+  { Icon: Headset, iconColor: "#DC2626", value: "24/7", label: "Support" },
+];
 
 export default function HeroSection() {
   return (
@@ -30,7 +37,7 @@ export default function HeroSection() {
             {" "}<span>in Sri Lanka.</span>
           </ScrollReveal>
           <ScrollReveal as="p" direction="fade" delay={0.12} className={styles.description}>
-            Get personalized academic guidance for university assignments, ICT projects, programming, research and final-year projects. Supporting ICBT, ESOFT and other higher education students across Sri Lanka.
+            Get help with university and ICT assignments, programming and final-year projects in Sri Lanka. We guide ICBT, ESOFT and other higher education students as they improve their own work.
           </ScrollReveal>
           <ScrollReveal direction="up" delay={0.24} spring>
             <a
@@ -47,6 +54,15 @@ export default function HeroSection() {
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </ScrollReveal>
+          <ul className={styles.statistics} aria-label="Assignment Buddy statistics" role="list">
+            {statistics.map(({ Icon, iconColor, value, label, word }) => (
+              <li key={label} className={styles.statistic}>
+                <Icon size={34} color={iconColor} aria-hidden="true" />
+                <p className={word ? styles.statisticWord : styles.statisticValue}>{value}</p>
+                <p className={styles.statisticLabel}>{label}</p>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className={styles.audience}>

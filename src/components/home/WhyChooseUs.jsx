@@ -12,17 +12,17 @@ const benefitGroups = [
     benefits: [
       {
         title: "Personalized Guidance",
-        description: "Academic support tailored to your individual learning requirements.",
+        description: "Bring your marking rubric and identify what your assignment needs to cover.",
         icon: Users,
       },
       {
         title: "Flexible Support",
-        description: "Online guidance that fits your learning needs.",
+        description: "Send a draft or code sample online and tell us what you want to work through.",
         icon: Clock,
       },
       {
         title: "Student-Focused Approach",
-        description: "Build your knowledge, skills and academic confidence.",
+        description: "Use feedback to revise your own work and explain the choices you made.",
         icon: GraduationCap,
       },
     ],
@@ -32,17 +32,17 @@ const benefitGroups = [
     benefits: [
       {
         title: "Technical Expertise",
-        description: "Practical guidance for programming and ICT projects.",
+        description: "Trace a bug, review a SQL query or work through how your application handles data.",
         icon: Code2,
       },
       {
         title: "Clear Communication",
-        description: "Discuss your requirements directly through WhatsApp.",
+        description: "Share your deadline and questions on WhatsApp so we can clarify the brief.",
         icon: MessageCircle,
       },
       {
         title: "Structured Project Guidance",
-        description: "Support from initial planning to project documentation.",
+        description: "Break a project into milestones and review how you document each stage.",
         icon: ClipboardCheck,
       },
     ],

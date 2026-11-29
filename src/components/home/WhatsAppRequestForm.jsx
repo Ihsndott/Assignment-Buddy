@@ -106,10 +106,13 @@ export default function WhatsAppRequestForm() {
             <input id={fieldId("otherInstitute")} type="text" required className={fieldClassName} />
           </label>
         )}
-        <label htmlFor={fieldId("message")} className="grid min-w-0 gap-1 text-sm font-semibold md:col-span-2">
-          Your Message
-          <textarea id={fieldId("message")} rows={3} required className={`${fieldClassName} resize-y`} />
-        </label>
+        <div className="grid min-w-0 gap-1 md:col-span-2">
+          <label htmlFor={fieldId("message")} className="text-sm font-semibold">Your Message</label>
+          <p id={fieldId("message-hint")} className="text-xs text-primary-navy/80">
+            Include your deadline, the type of assignment or project, and the part you want help with.
+          </p>
+          <textarea id={fieldId("message")} aria-describedby={fieldId("message-hint")} rows={3} required className={`${fieldClassName} resize-y`} />
+        </div>
       </div>
 
       <button
@@ -122,7 +125,7 @@ export default function WhatsAppRequestForm() {
         </svg>
         Send Request via WhatsApp
       </button>
-      <p className="mt-2 text-center text-xs leading-relaxed text-primary-navy/80">You will be redirected to WhatsApp to send your request.</p>
+      <p className="mt-2 text-center text-xs leading-relaxed text-primary-navy/80">This opens a draft in WhatsApp. Review it there and send it when you&apos;re ready.</p>
       {lengthError && (
         <p role="alert" className="mt-2 text-sm text-primary-navy">
           This request is too long for a WhatsApp link. Shorten your details and try again.

@@ -1,6 +1,7 @@
 {
   "name": "assignment-buddy",
   "version": "0.1.0",
+  "author": "Fathima Ihsana",
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",

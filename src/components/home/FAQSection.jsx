@@ -17,31 +17,35 @@ const questions = [
   },
   {
     question: "Do you provide final-year project guidance?",
-    answer: "Yes. We can help you define your project scope, plan milestones, and review your approach to architecture, testing, and documentation.",
+    answer: "Yes. We can review your proposal and help you plan the scope and milestones. As your project develops, ask for feedback on architecture, test cases or documentation.",
   },
   {
     question: "Which programming languages and technologies do you support?",
-    answer: "For programming assignment help, we offer technical mentoring in Python, Java, JavaScript, C#, PHP, React, Next.js, Node.js, MongoDB, and MySQL. Share your project brief so we can discuss the guidance you need.",
+    answer: "Our programming assignment help covers Python, Java, JavaScript, C#, PHP, React, Next.js, Node.js, MongoDB and MySQL. Share your brief and the code you’ve tried so we can discuss reviewing or debugging it with you.",
   },
   {
     question: "How much does assignment guidance cost?",
-    answer: "We do not list a fixed price on the site. Share your assignment brief or project requirements on WhatsApp to ask about the cost before deciding whether to proceed.",
+    answer: "Share your brief, deadline and the areas where you need guidance on WhatsApp. Ask about the scope and cost before deciding whether to proceed.",
   },
   {
     question: "Can I request guidance for an urgent deadline?",
-    answer: "Yes. Include your deadline and what you need help with when you contact us. We can then discuss what guidance is available in the time you have.",
+    answer: "Include the submission date and the part you’re stuck on. We can discuss what guidance may be available before your deadline.",
   },
   {
     question: "How do I submit my assignment requirements?",
-    answer: "Use the quick request form in Contact Us to prepare a WhatsApp message, or send your requirements directly through WhatsApp. Include your assignment brief, deadline, and the areas where you need guidance.",
+    answer: "Use the contact form to prepare a WhatsApp message or message us directly. Include your brief, marking rubric if available, deadline and the areas where you need help.",
   },
   {
-    question: "Is my personal information kept confidential?",
-    answer: "The quick request form prepares a WhatsApp message from the details you enter. You can review the message in WhatsApp before sending it to the Assignment Buddy team. Share only information relevant to your request and leave out passwords or sensitive personal details.",
+    question: "What information does the WhatsApp form share?",
+    answer: "The form prepares a draft with the details you enter. You can review, edit or discard it in WhatsApp before sending. Leave out passwords, sensitive documents and personal details unrelated to your request.",
   },
   {
     question: "Can I receive academic guidance online?",
-    answer: "Yes. You can submit your requirements online or contact us through WhatsApp to discuss your coursework and the guidance you need.",
+    answer: "Yes. We offer online assignment guidance to students across Sri Lanka. Share your brief through WhatsApp to discuss how we can review your work remotely.",
+  },
+  {
+    question: "Can you give feedback on work I’ve already started?",
+    answer: "Yes. Bring your own draft, slides or code. We can explain what to improve and help you understand the feedback. You remain responsible for the work you submit.",
   },
 ];
 
